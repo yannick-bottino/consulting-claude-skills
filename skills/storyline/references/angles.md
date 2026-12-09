@@ -34,6 +34,10 @@ Propose deux ou trois façons différentes de prendre la storyline, avec leurs f
 - Si le consultant demande « lequel tu prendrais ? », répondre une fois par une question sur son contexte (« lequel de ces "perd si" te paraît le plus probable avec ton décideur ? »). S'il insiste, dire que le skill ne recommande pas d'angle et pourquoi.
 - Après son choix, enregistrer dans l'en-tête `angle.angles_proposes` (identifiant et thèse de chaque angle) et `angle.justification_consultant` (ses mots). Ne pas commenter le choix.
 
+## Après le choix
+
+Si `angles` a été appelé pendant `create`, revenir à l'étape 3 de `create.md` : le skill y donne sa recommandation de cadre, maintenant que le consultant a choisi et justifié. `angles` lui-même ne recommande jamais.
+
 ## Limite à connaître
 
 Même sans recommandation, le premier angle lu influence. L'ordre aléatoire et le gabarit identique réduisent cet effet, ils ne l'éliminent pas.

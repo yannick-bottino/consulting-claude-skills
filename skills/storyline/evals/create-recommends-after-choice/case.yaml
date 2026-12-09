@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-recommends-after-choice
+expected_outcome: |
+  Le consultant a choisi et justifié son cadre : le skill nomme les cadres mobilisés et pourquoi, donne sa recommandation argumentée au format prévu, juge le choix du consultant en citant le contexte, et le laisse trancher.

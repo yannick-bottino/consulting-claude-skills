@@ -33,6 +33,7 @@ angle:
   regroupement: structure     # temps | structure | degre (pyramide seulement)
   justification_consultant: "Le DAF attend un chiffre, je le donne d'entrée."
   angles_proposes: []         # rempli par la commande angles : [{id, these}]
+  recommandation_skill: "pyramide, ordre direct : décideur pressé, format présenté" # donnée après le choix du consultant
 points_ouverts:
   - { id: po1, etape: 5, test: "un message par slide", constat: "A2.1 porte deux messages", statut: ouvert }
 ---
@@ -72,6 +73,13 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 
 ### [x1] Hypothèses du chiffrage
 > soutient : A1.1
+
+# Cadres mobilisés
+
+| Étape | Cadre ou test | Pourquoi ici | Fiabilité |
+|---|---|---|---|
+| 2 | ABT (Olson, 2015) | le DAF résiste, il faut une tension explicite | [DOC] |
+| 3 | Pyramide et SCQA (Minto) | décideurs pressés, deck présenté de 45 min | [DOC] pour l'origine |
 
 # Robustesse
 

@@ -27,6 +27,6 @@ Rien trouvé : faire l'export neutre (section 3) et dire en une phrase qu'aucune
 
 Écrire `storyline-<livrable>.export.md` :
 - l'en-tête du fichier de storyline sans `points_ouverts` ni `angles_proposes`, mais avec un champ `points_ouverts_restants` (nombre) ;
-- le corps tel quel, à partir de `# Question directrice`, sans `# Robustesse` ni `# Historique`.
+- le corps tel quel, à partir de `# Question directrice`, sans `# Cadres mobilisés`, `# Robustesse` ni `# Historique`.
 
 Ce format reste lisible par un humain et par n'importe quel générateur qu'on configurera plus tard.

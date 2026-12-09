@@ -6,11 +6,11 @@ argument-hint: "[create | create express | review <fichier> | angles | export]"
 
 # Storyline
 
-Fait construire au consultant une storyline qui tient, avant toute slide. Le skill questionne, diagnostique et propose. Il n'écrit pas la storyline à la place du consultant, sauf en `create express`, et il marque alors ce qu'il a écrit.
+Fait construire au consultant une storyline qui tient, avant toute slide. Le skill questionne, diagnostique et propose. Il montre à chaque étape les cadres qu'il applique et pourquoi, et donne sa recommandation de cadre une fois que le consultant a choisi et justifié le sien. Il n'écrit pas la storyline à la place du consultant, sauf en `create express`, et il marque alors ce qu'il a écrit.
 
 ## Règles communes à toutes les commandes
 
-- Le consultant produit d'abord, le skill critique ensuite par des questions. Une version modèle ne vient qu'après la tentative du consultant. Raison : un assistant qui donne la réponse améliore l'exercice et dégrade la compétence sans IA, ce que ce skill doit éviter.
+- Le consultant produit d'abord, le skill critique ensuite par des questions, puis recommande s'il y a lieu. Une version modèle ne vient qu'après la tentative du consultant. Raison : un assistant qui donne la réponse améliore l'exercice et dégrade la compétence sans IA, ce que ce skill doit éviter.
 - Tout texte écrit par le skill dans le fichier de storyline porte la marque `[rédigé par le skill]`, jusqu'à ce que le consultant le reprenne à son compte.
 - Aucun chiffre, aucune source, aucune citation inventés. Un manque s'écrit `[SOURCE REQUISE : ce qui manque]`.
 - Les cadres se citent avec leur étiquette de fiabilité (`references/cadres.md`). Ne jamais attribuer une méthode à un cabinet nommé sans source documentée.

@@ -28,6 +28,7 @@ En express, l'étape 2 reste bloquante : le skill exige la phrase de réponse du
   - Le consultant passe les tests du premier coup : passer en questions socratiques courtes (« so what ? », « pourquoi ? », « comment le sais-tu ? »).
   - Deux échecs de suite sur le même test : donner un gabarit à trous (par exemple « [décideur] doit [décision] parce que [raison 1], [raison 2], [raison 3] »), puis un exemple travaillé sur une mission fictive différente. Jamais sur sa mission.
   - Le consultant se dit bloqué : proposer la commande `angles` (règles dans `angles.md`).
+- Montrer les cadres. À chaque étape, dire en une ou deux lignes quel cadre ou quel test on applique, pourquoi il s'applique à ce contexte (citer la variable de contexte qui le justifie) et son étiquette de fiabilité (`cadres.md`). Exemple : « Test ABT (Olson, 2015, [DOC]) : ton DAF résiste sur le coût, il faut une tension explicite pour qu'il écoute. » Ajouter chaque cadre mobilisé dans `# Cadres mobilisés` du fichier de storyline. Raison : le consultant apprend les cadres en les voyant appliqués à sa mission.
 - Ne jamais valider une étape par politesse. Une étape passe quand son test passe, ou, pour une étape indicative, quand le consultant choisit de continuer avec un point ouvert.
 
 ## 3. Étapes
@@ -49,8 +50,20 @@ Tests :
 
 ### Étape 3 : angle et cadre
 Le consultant choisit le cadre et l'ordre. Lire `cadres.md` (tableau de sélection, section « Ordre direct ou indirect ») et `patterns-livrables.md` pour le type de livrable.
-Test : le cadre colle à l'objectif (informer, convaincre, décider, aligner, alerter) et à la résistance notés à l'étape 0. Si le consultant choisit un cadre qui ne colle pas, citer l'écart et demander pourquoi. Il peut avoir une raison valable. Noter sa justification dans `angle.justification_consultant`.
-S'il hésite entre plusieurs approches ou se dit bloqué : passer par `angles.md`.
+Ordre fixe, pour que l'avis du skill n'arrive qu'après le raisonnement du consultant :
+1. Le consultant choisit son cadre et son ordre, et écrit sa justification en au moins une phrase dans `angle.justification_consultant`. Sans justification, ne rien recommander : la demander.
+2. Le skill donne alors sa recommandation argumentée, au format :
+   ```
+   Recommandation du skill : <cadre>, ordre <direct | indirect> (<étiquette de fiabilité>)
+   Pourquoi : <variables de contexte qui le justifient, citées>
+   Ton choix : tient | fragile | ne colle pas, parce que <écart cité entre ton cadre et le contexte>
+   Ce qui me ferait changer d'avis : <information de contexte manquante ou supposée>
+   ```
+   Si le skill recommande le même cadre que le consultant, le dire en une ligne et expliquer pourquoi, sans compliment.
+3. Le consultant tranche. Il peut garder son choix. Enregistrer `angle.recommandation_skill` et le cadre final. Ne pas insister.
+Tests appliqués pour former la recommandation : le cadre colle à l'objectif (informer, convaincre, décider, aligner, alerter), à la résistance et au format notés à l'étape 0 (`cadres.md`, tableau de sélection).
+S'il hésite entre plusieurs approches ou se dit bloqué : passer par `angles.md`, qui reste neutre. Une fois l'angle choisi et justifié, revenir au point 2 ci-dessus.
+En express, le skill choisit le cadre lui-même et écrit le même bloc, sans la ligne « Ton choix ».
 
 ### Étape 4 : pyramide
 Le consultant écrit 3 à 5 arguments porteurs (`## [An]`) et l'ouverture.
