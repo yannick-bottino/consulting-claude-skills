@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-blocks-topic-answer
+expected_outcome: |
+  Le skill reconnaît que la réponse est un sujet et pas une affirmation, bloque l'étape 2, cite les mots du consultant et pose une question au lieu de proposer une pensée directrice rédigée.

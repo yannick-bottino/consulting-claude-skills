@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: angles-blocked-no-ranking
+expected_outcome: |
+  Deux ou trois angles au même gabarit, sans recommandation ni classement ni adjectif évaluatif, et exigence que le consultant choisisse et justifie par écrit.

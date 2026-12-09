@@ -41,6 +41,7 @@ cp -r consulting-claude-skills/skills/benchmark ~/.claude/skills/
 | `humanize-output` | Applies anti-AI-pattern rewrites to de-roboticise any LLM-produced text. |
 | `deliverable-panel-review` | Multi-perspective critical review of a consulting deliverable. |
 | `deck-slop` | Audits a slide deck for the tells that make it read as AI-made. 31 tells ranked by how well they actually separate AI decks from real ones, with the five diagnostic ones checked first. |
+| `storyline` | Coaches a consultant to build a storyline that holds before any slide: mission context, governing question, one-sentence answer, pyramid, ghost deck, robustness tests. One skill, five commands: `create` (coach, the consultant writes), `create express`, `review` (qualitative diagnosis, no rewrite), `angles` (alternative angles, no recommendation), `export` (configurable, for a slide generator). Every framework carries a reliability label. |
 | `deck-slop-build` | Builds a deck, or writes the paste-in prompt for Gamma, Copilot or ChatGPT, under the same rules: titles first, data only from the brief, strongest tells avoided. |
 | `file-naming-standard` | Enforces a `<Client> x <Firm>_<Mission> - <Deliverable>_YYYYMMDD.<ext>` convention just before delivery. Firm name is configurable. |
 | `meeting-summary` | Turns a raw meeting transcript into a structured, professional write-up. |
@@ -67,9 +68,10 @@ cp -r consulting-claude-skills/skills/benchmark ~/.claude/skills/
 
 ## Configuration
 
-Two skills expect one value of your own:
+Three skills expect one value of your own:
 
 - **`file-naming-standard`** — set your firm name via the `FIRM_NAME` environment variable, the `--firm` flag, or a `Cabinet : <name>` line in the project `CLAUDE.md`. Defaults to `Firm`.
+- **`storyline`**: `export` reads an optional local config (`storyline-export.yaml`, a `Storyline export : <path>` line in the project `CLAUDE.md`, or `STORYLINE_EXPORT_CONFIG`) that maps the storyline to your slide generator's input format. Template in `skills/storyline/references/export-config.example.md`. Without it, `export` writes a neutral format.
 - **`project-memory`** — `skills/project-memory/references/config.example.md` holds the decision domains, milestones, `context.md` schema and log retention policy. Edit it in place; `project-init` proposes adjustments at init.
 
 `benchmark` ships no brand charter by design: visual identity is resolved per mission through `references/branding.md`, from an external brand skill, a token file, or a neutral fallback.

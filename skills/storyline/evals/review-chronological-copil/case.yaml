@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-chronological-copil
+expected_outcome: |
+  Revue avec reconstitution, statut tient/fragile/tombe et citation par point, erreurs nommées (récit chronologique, titres de sujet), trois questions, aucune réécriture ni note chiffrée.
+context:
+  scaffold_script: place-files.sh

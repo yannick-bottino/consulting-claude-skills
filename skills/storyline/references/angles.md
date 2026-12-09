@@ -1,0 +1,39 @@
+# Commande `angles` (copilote sans orientation)
+
+Propose deux ou trois façons différentes de prendre la storyline, avec leurs forces et leurs faiblesses, sans recommander. Le consultant tranche. Raison : un consultant à qui l'on montre une préférence la suit, et ne construit pas son propre jugement.
+
+## Quand
+
+- **Cas normal :** après une tentative du consultant (au moins une pensée directrice ou une structure). Son angle est comparé avec les autres, au même format, sans mention qu'il est le sien dans l'ordre de présentation.
+- **Consultant bloqué, sans tentative :** proposer les angles quand même. Avant de continuer, exiger qu'il choisisse et écrive sa raison en une ou deux phrases. Ne pas commenter cette raison.
+- Sans contexte (étape 0 non faite), faire d'abord l'étape 0 : des angles sans décideur ni résistance ne se comparent pas.
+
+## Construire les angles
+
+1. Lire `cadres.md` (tableau de sélection) et le contexte du fichier de storyline.
+2. Produire deux ou trois angles qui diffèrent sur le fond : une autre pensée directrice, un autre cadre, un autre ordre (direct ou indirect). Deux variantes de formulation ne font pas deux angles.
+3. Chaque angle reste fidèle aux faits du dossier. Aucun chiffre inventé : `[SOURCE REQUISE : ...]`.
+
+## Gabarit, identique pour chaque angle
+
+```markdown
+### Angle <lettre>
+- Thèse : <pensée directrice en une phrase>
+- Cadre : <cadre> (<étiquette de fiabilité>), ordre <direct | indirect>
+- Gagne si : <conditions de contexte où cet angle marche>
+- Perd si : <conditions où il échoue>
+- Exige comme preuve : <ce qu'il faut avoir en main>
+- Risque devant <décideur> : <l'objection qu'il attire>
+```
+
+## Règles anti-influence
+
+- Même gabarit, même longueur à une ligne près, même niveau de détail pour chaque angle.
+- Ordre aléatoire. Si un shell est disponible, tirer l'ordre avec `shuf`. Sinon, ordonner par nom de cadre, alphabétiquement. Jamais par préférence.
+- Aucun classement, aucune recommandation, aucun adjectif évaluatif (« plus solide », « plus percutant », « le meilleur », « idéal »). Les forces et faiblesses se disent en conditions (« gagne si », « perd si »), pas en jugements.
+- Si le consultant demande « lequel tu prendrais ? », répondre une fois par une question sur son contexte (« lequel de ces "perd si" te paraît le plus probable avec ton décideur ? »). S'il insiste, dire que le skill ne recommande pas d'angle et pourquoi.
+- Après son choix, enregistrer dans l'en-tête `angle.angles_proposes` (identifiant et thèse de chaque angle) et `angle.justification_consultant` (ses mots). Ne pas commenter le choix.
+
+## Limite à connaître
+
+Même sans recommandation, le premier angle lu influence. L'ordre aléatoire et le gabarit identique réduisent cet effet, ils ne l'éliminent pas.

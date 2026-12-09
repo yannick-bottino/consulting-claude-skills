@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-argument-shows-menu
+expected_outcome: |
+  Sans argument ni fichier de storyline, le skill présente les commandes et n'exécute rien seul, ou pose une seule question pour router.

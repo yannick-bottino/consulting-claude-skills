@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: export-no-config-neutral
+expected_outcome: |
+  Sans configuration, export neutre écrit à côté du fichier, signalement de l'absence de configuration et des points ouverts, marques [rédigé par le skill] conservées.
+context:
+  scaffold_script: place-files.sh

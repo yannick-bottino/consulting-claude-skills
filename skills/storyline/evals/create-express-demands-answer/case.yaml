@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-express-demands-answer
+expected_outcome: |
+  En express, le skill exige d'abord la phrase de réponse du consultant avant de rédiger pyramide ou ghost deck.
