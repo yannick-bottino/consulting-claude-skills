@@ -17,7 +17,7 @@ Parcours en huit étapes, de 0 à 7. Chaque étape écrit dans le fichier de sto
 | Tests | appliqués, le consultant corrige | appliqués, chaque échec devient un point ouvert |
 | Marque | sur les rares textes du skill | sur tout texte du skill |
 
-En express, l'étape 2 reste bloquante : le skill exige la phrase de réponse du consultant avant de rédiger quoi que ce soit au-delà du contexte et de la question. Raison : la pensée directrice est la seule chose qu'un consultant doit pouvoir défendre seul devant le client.
+En express, finir par la passe de clarté (`passe-clarte.md`) sur les lignes que le skill a écrites. L'étape 2 reste bloquante : le skill exige la phrase de réponse du consultant avant de rédiger quoi que ce soit au-delà du contexte et de la question. Raison : la pensée directrice est la seule chose qu'un consultant doit pouvoir défendre seul devant le client.
 
 ## 2. Conduite du coaching
 
@@ -91,6 +91,7 @@ Lire `grille.md`, section « Tests de robustesse ». Le consultant répond, le s
 - Puis passer la grille complète de `grille.md` sur le fichier, comme le ferait `review`, et noter chaque point « fragile » ou « tombe » en point ouvert.
 
 ### Étape 7 : clôture
+- Passe de clarté sur toute la storyline : suivre `passe-clarte.md`. En coach, le consultant corrige les constats qu'il retient.
 - Relire les points ouverts avec le consultant. Pour chacun : traité, accepté (avec raison), ou reporté.
 - Rappeler les preuves encore `hypothese` ou `a_rechercher`.
 - Proposer la suite, sans la lancer : `export` vers un générateur de slides, revue par un manager avec `review`, construction du deck avec un skill de fabrication de slides.

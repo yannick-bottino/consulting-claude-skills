@@ -71,7 +71,7 @@ cp -r consulting-claude-skills/skills/benchmark ~/.claude/skills/
 Three skills expect one value of your own:
 
 - **`file-naming-standard`** — set your firm name via the `FIRM_NAME` environment variable, the `--firm` flag, or a `Cabinet : <name>` line in the project `CLAUDE.md`. Defaults to `Firm`.
-- **`storyline`**: `export` reads an optional local config (`storyline-export.yaml`, a `Storyline export : <path>` line in the project `CLAUDE.md`, or `STORYLINE_EXPORT_CONFIG`) that maps the storyline to your slide generator's input format. Template in `skills/storyline/references/export-config.example.md`. Without it, `export` writes a neutral format.
+- **`storyline`**: `export` reads an optional local config (`storyline-export.yaml`, a `Storyline export : <path>` line in the project `CLAUDE.md`, or `STORYLINE_EXPORT_CONFIG`) that maps the storyline to your slide generator's input format. Template in `skills/storyline/references/export-config.example.md`. Without it, `export` writes a neutral format. Its writing pass uses the `clarity` skill when installed, and falls back to this plugin's `de-slop`.
 - **`project-memory`** — `skills/project-memory/references/config.example.md` holds the decision domains, milestones, `context.md` schema and log retention policy. Edit it in place; `project-init` proposes adjustments at init.
 
 `benchmark` ships no brand charter by design: visual identity is resolved per mission through `references/branding.md`, from an external brand skill, a token file, or a neutral fallback.

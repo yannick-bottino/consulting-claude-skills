@@ -14,7 +14,8 @@ Diagnostique une storyline ou un deck existant. Ne réécrit rien. Sert au consu
 2. **Reconstitution.** Écrire en trois lignes la question, la pensée directrice et les arguments porteurs tels que le texte les porte, chacun avec sa source dans le texte (titre de slide, identifiant). Si un élément est introuvable, l'écrire.
 3. **Grille.** Lire `grille.md`. Pour chacun des dix points : statut (`tient`, `fragile`, `tombe`) et citation exacte qui le justifie.
 4. **Erreurs.** Nommer les erreurs de la taxonomie (`grille.md`, section 3) présentes, avec le passage cité.
-5. **Trois questions prioritaires.** Choisir les trois points dont la correction ferait le plus progresser la storyline, en commençant par l'amont (question, pensée directrice) avant l'aval (titres, preuves). Les formuler en questions au consultant, pas en réécritures.
+5. **Passe d'écriture.** Suivre `passe-clarte.md` en mode constat. Placer ses constats dans une section « Écriture » séparée de la grille : la logique passe avant le style.
+6. **Trois questions prioritaires.** Choisir les trois points dont la correction ferait le plus progresser la storyline, en commençant par l'amont (question, pensée directrice) avant l'aval (titres, preuves). Les formuler en questions au consultant, pas en réécritures.
 
 ## Format de sortie
 
@@ -32,6 +33,9 @@ Diagnostique une storyline ou un deck existant. Ne réécrit rien. Sert au consu
 
 **Erreurs repérées**
 - <erreur> : « <passage> »
+
+**Écriture** (cinq constats au plus)
+- <travers> : « <passage> »
 
 **Trois questions pour la reprise**
 1. ...

@@ -30,6 +30,10 @@ Fait construire au consultant une storyline qui tient, avant toute slide. Le ski
 - **Demande claire en langage naturel :** router directement. « Aide-moi à structurer mon COPIL » mène à `create`. « Relis la storyline de Paul » mène à `review`. « Je ne sais pas par quel bout prendre ce sujet » mène à `angles`.
 - **Deux commandes possibles :** poser une seule question pour trancher.
 
+## Passe de clarté
+
+Avant de rendre une storyline (`create`, étape 7) ou une revue, faire une passe d'écriture avec le skill `clarity`, ou `de-slop` à défaut : `references/passe-clarte.md`. En coach et en revue, elle signale sans réécrire.
+
 ## Fichier de travail
 
 La storyline vit dans `storyline-<livrable>.md`, dans le dossier de mission. Son format est dans `references/gabarit-storyline.md`. Le fichier porte l'état : le mode, l'étape, le contexte, l'angle et les points ouverts. Toute commande commence par le lire s'il existe et le met à jour avant de rendre la main.
