@@ -1,6 +1,6 @@
 {
   "name": "consulting-skills",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Client-agnostic Claude skills for management consulting: competitive benchmarks, deep research, project memory, deliverable QA, and prompt engineering.",
   "author": {
     "name": "Yannick Bottino"

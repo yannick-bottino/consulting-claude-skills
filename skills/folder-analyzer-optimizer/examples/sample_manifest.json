@@ -11,7 +11,7 @@
       "page_count": 42,
       "word_count": 8500,
       "status": "OK",
-      "extractor": "pymupdf",
+      "extractor": "pymupdf+read_tool",
       "routing_classification": "TEXT-HEAVY",
       "preanalysis": {
         "total_images": 3,
@@ -21,7 +21,15 @@
       },
       "tree_status": "SKIPPED_TOO_SHORT",
       "tree_path": null,
-      "tree_generated_at": null
+      "tree_generated_at": null,
+      "difficult_pages": [],
+      "sampled_pages": [
+        1
+      ],
+      "sample_check": "passed",
+      "escalated": false,
+      "vision_pages_read": 1,
+      "unverified_pages": []
     },
     "contrats/SPA_v3.pdf": {
       "source_path": "/full/path/contrats/SPA_v3.pdf",
@@ -31,7 +39,7 @@
       "page_count": 187,
       "word_count": 42800,
       "status": "OK",
-      "extractor": "pymupdf",
+      "extractor": "pymupdf+read_tool",
       "routing_classification": "TEXT-HEAVY",
       "preanalysis": {
         "total_images": 4,
@@ -41,7 +49,15 @@
       },
       "tree_status": "OK",
       "tree_path": "_parsed/contrats/SPA_v3.tree.json",
-      "tree_generated_at": "2026-05-13T14:42:01"
+      "tree_generated_at": "2026-05-13T14:42:01",
+      "difficult_pages": [],
+      "sampled_pages": [
+        1
+      ],
+      "sample_check": "passed",
+      "escalated": false,
+      "vision_pages_read": 1,
+      "unverified_pages": []
     },
     "reports/carbon_footprint_2023.pdf": {
       "source_path": "/full/path/reports/carbon_footprint_2023.pdf",
@@ -57,9 +73,23 @@
         "total_images": 35,
         "total_words": 3402,
         "avg_images_per_page": 1.75,
-        "avg_words_per_page": 170.1,
-        "image_heavy_pages": [1, 3, 8, 18, 19, 20]
-      }
+        "avg_words_per_page": 170.1
+      },
+      "difficult_pages": [
+        1,
+        3,
+        8,
+        18,
+        19,
+        20
+      ],
+      "sampled_pages": [
+        2
+      ],
+      "sample_check": "passed",
+      "escalated": false,
+      "vision_pages_read": 7,
+      "unverified_pages": []
     },
     "policies/RGPD_v5.pdf": {
       "source_path": "/full/path/policies/RGPD_v5.pdf",
@@ -69,14 +99,22 @@
       "page_count": 11,
       "word_count": 2878,
       "status": "OK",
-      "extractor": "pymupdf",
+      "extractor": "pymupdf+read_tool",
       "routing_classification": "TEXT-HEAVY",
       "preanalysis": {
         "total_images": 5,
         "total_words": 2766,
         "avg_images_per_page": 0.45,
         "avg_words_per_page": 251.45
-      }
+      },
+      "difficult_pages": [],
+      "sampled_pages": [
+        1
+      ],
+      "sample_check": "passed",
+      "escalated": false,
+      "vision_pages_read": 1,
+      "unverified_pages": []
     },
     "policies/guide_operationnel.docx": {
       "source_path": "/full/path/policies/guide_operationnel.docx",
@@ -114,9 +152,21 @@
       "routing_classification": "N/A",
       "preanalysis": null,
       "excel_metadata": {
-        "sheets": ["Summary", "HR", "Carbon", "Ethics", "GDPR"],
+        "sheets": [
+          "Summary",
+          "HR",
+          "Carbon",
+          "Ethics",
+          "GDPR"
+        ],
         "total_rows": 1200,
-        "first_sheet_columns": ["Date", "Entity", "KPI", "Value", "Unit"]
+        "first_sheet_columns": [
+          "Date",
+          "Entity",
+          "KPI",
+          "Value",
+          "Unit"
+        ]
       }
     },
     "legacy/old_report.doc": {
@@ -139,14 +189,26 @@
       "page_count": 5,
       "word_count": 1200,
       "status": "OK",
-      "extractor": "read_tool_hybrid",
+      "extractor": "read_tool_vision",
       "routing_classification": "SCANNED",
       "preanalysis": {
         "total_images": 0,
         "total_words": 12,
         "avg_images_per_page": 0.0,
         "avg_words_per_page": 2.4
-      }
+      },
+      "difficult_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sampled_pages": [],
+      "sample_check": "skipped",
+      "escalated": false,
+      "vision_pages_read": 5,
+      "unverified_pages": []
     }
   },
   "summary": {
@@ -162,17 +224,16 @@
     },
     "by_classification": {
       "TEXT-HEAVY": 4,
-      "IMAGE-HEAVY": 0,
       "MIXED": 1,
       "SCANNED": 1,
       "N/A": 3
     },
     "by_extractor": {
-      "pymupdf": 4,
-      "pymupdf+read_tool": 1,
-      "read_tool_hybrid": 1,
+      "pymupdf+read_tool": 4,
       "python_docx": 1,
-      "python_pptx": 1
+      "python_pptx": 1,
+      "null": 2,
+      "read_tool_vision": 1
     },
     "by_tree_status": {
       "OK": 1,
@@ -183,7 +244,9 @@
       "SKIPPED_LOW_QUALITY": 0,
       "FAILED": 0
     },
-    "total_tokens_consumed": 4900,
-    "duration_seconds": 28
+    "total_tokens_consumed": 10500,
+    "duration_seconds": 28,
+    "vision_budget": 300,
+    "vision_pages_used": 15
   }
 }

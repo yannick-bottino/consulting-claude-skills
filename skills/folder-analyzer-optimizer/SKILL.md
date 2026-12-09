@@ -22,7 +22,7 @@ Skill generique de conversion documentaire. Transforme n'importe quel dossier de
 
 Fonctionne pour tout domaine : ESG/B Corp, legal, M&A, audit, RH, due diligence, etc.
 
-Pipeline hybride PyMuPDF/python-docx/pptx valide en production : 85-95% de reduction de tokens vs Read-tool-only.
+Pipeline hybride PyMuPDF/python-docx/pptx : routage par page (vision seulement pour les pages difficiles et un echantillon de controle), budget vision par run.
 
 ## Principe LLM Wiki (Karpathy)
 
@@ -125,7 +125,7 @@ else:
 
 | Package                 | Import name | Role                                                                                    |
 | ----------------------- | ----------- | --------------------------------------------------------------------------------------- |
-| `pymupdf` (>=1.27.0)    | `pymupdf`   | Primary PDF text/table extractor + pre-analysis (image/word counting) + PNG conversion for Read tool |
+| `pymupdf` (>=1.27.0)    | `pymupdf`   | Primary PDF text/table extractor + per-page pre-analysis (words, tokens, image cover) + PNG conversion for Read tool |
 | `python-docx` (>=1.1.0) | `docx`      | DOCX extraction (paragraphs, tables, headings)                                          |
 | `python-pptx` (>=1.0.0) | `pptx`      | PPTX extraction (slides, text frames, tables, notes)                                    |
 
@@ -147,7 +147,7 @@ List all files in the source folder recursively. For each file, classify by exte
 
 | Extension                               | Action                                                                        |
 | --------------------------------------- | ----------------------------------------------------------------------------- |
-| `.pdf`                                  | PyMuPDF pre-analysis -> classification -> routing (Step 2)                    |
+| `.pdf`                                  | PyMuPDF per-page pre-analysis -> page routing (Step 2)                    |
 | `.docx`                                 | python-docx extraction                                                        |
 | `.pptx`                                 | python-pptx extraction                                                        |
 | `.xlsx`, `.xls`                         | Inventory only (sheet names, column headers, row counts). NOT text extraction |
@@ -160,66 +160,18 @@ List all files in the source folder recursively. For each file, classify by exte
 
 ### 1c. PDF pre-analysis (PyMuPDF, ~0.3s per file)
 
-For every PDF file, run PyMuPDF pre-analysis to count images and words per page:
+For every PDF, run a **per-page** PyMuPDF pre-analysis: words, distinct tokens (regex `[0-9a-zà-öø-ÿ]{3,}` on lowercased text), image count, image cover (share of the page area covered by images, capped at 1), and share of `(cid:` tokens and of U+FFFD/control characters. Code: [references/pdf-routing.md](references/pdf-routing.md).
 
-```python
-import pymupdf
+A page is **difficult** (Read tool vision) if ANY of these holds, otherwise **easy** (PyMuPDF, zero tokens):
 
-def preanalyze_pdf(file_path):
-    doc = pymupdf.open(str(file_path))
-    page_count = len(doc)
-    total_images = 0
-    total_words = 0
-    page_details = []
+| Rule | Condition                                                  | Rationale                                                                              |
+| ---- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| (a)  | distinct tokens < 12 AND image cover >= 30 %               | Scanned page. A cover page with a small logo stays easy                                |
+| (b)  | `(cid:` tokens > 10 % OR U+FFFD/control chars > 5 %        | Garbled text layer: text exists but is unreadable                                      |
+| (c)  | image cover > 40 % AND words < 80                          | Diagram or screenshot with few labels                                                  |
+| (d)  | images >= 3 AND words < 150 AND image cover >= 20 %        | Page of screenshots (cover floor: a row of small icons does not qualify)               |
 
-    for page_num in range(page_count):
-        page = doc[page_num]
-        text = page.get_text("text")
-        images = page.get_images()
-        words = len(text.split())
-        total_images += len(images)
-        total_words += words
-        page_details.append({
-            "page": page_num + 1,
-            "words": words,
-            "images": len(images)
-        })
-
-    doc.close()
-
-    avg_images = total_images / page_count if page_count > 0 else 0
-    avg_words = total_words / page_count if page_count > 0 else 0
-
-    if avg_words < 10:
-        classification = "SCANNED"
-    elif avg_images < 25 and total_images < 1500 and avg_words > 100:
-        classification = "TEXT-HEAVY"
-    else:
-        classification = "MIXED"
-
-    image_heavy_pages = [p["page"] for p in page_details
-                         if p["images"] >= 3 and p["words"] < 150]
-
-    return {
-        "page_count": page_count,
-        "total_images": total_images,
-        "total_words": total_words,
-        "avg_images_per_page": round(avg_images, 2),
-        "avg_words_per_page": round(avg_words, 2),
-        "classification": classification,
-        "image_heavy_pages": image_heavy_pages
-    }
-```
-
-**Classification thresholds** (optimized — validated on 126-file autoresearch dataset + 90-file scanned corpus):
-
-| Classification | Condition                                                          | Rationale                                                                      |
-| -------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| SCANNED        | avg_words < 10                                                     | Image-based / scanned PDF. Text extraction returns nothing. Route directly to vision |
-| TEXT-HEAVY     | avg_images < 25 AND total_images < 1500 AND avg_words > 100       | PyMuPDF extracts text+tables for free. Images are decorative                 |
-| MIXED          | Everything else                                                    | PyMuPDF for text + Read tool only on visual-dominant pages                   |
-
-**Smart MIXED page selection**: A page needs Read tool only if `images >= 3 AND words < 150`. Pages with enough text (>= 150 words) have annotations that describe the visual content. This reduces Read tool usage by 70-90% on large consulting decks (e.g., 437-page VDD: 43 pages instead of 437).
+**Why per page**: on a real 114-PDF corpus (1,355 pages), document-level averaging left 35 pages with an image and no text unread inside TEXT-HEAVY documents. The document label (SCANNED / TEXT-HEAVY / MIXED, from `avg_words` and `avg_images`) stays in the manifest as a descriptive field only and decides nothing. A blank page without image is easy.
 
 ---
 
@@ -229,15 +181,19 @@ Based on classification from Step 1, route each file to the appropriate extracto
 
 ### Routing matrix (summary)
 
-| Classification | Extractor                                      | Tokens                        | Speed      |
-| -------------- | ---------------------------------------------- | ----------------------------- | ---------- |
-| SCANNED        | Read tool vision (all pages)                   | ~700 x N_pages                | ~2s/page   |
-| TEXT-HEAVY     | PyMuPDF (text extraction)                      | 0                             | ~0.1s/doc  |
-| MIXED          | PyMuPDF (text) + Read tool (visual-dominant pages) | ~700 x N_visual_pages     | varies     |
-| DOCX           | python-docx                                    | 0                             | ~0.5s      |
-| PPTX           | python-pptx                                    | 0                             | ~0.5s      |
+| Page / file type | Extractor                                           | Tokens                  |
+| ---------------- | --------------------------------------------------- | ----------------------- |
+| PDF difficult page | Read tool vision (PNG, 150 dpi)                   | ~700 per page           |
+| PDF easy page    | PyMuPDF text + tables                               | 0                       |
+| PDF sampled easy page | PyMuPDF text + Read tool check (1 page in 10)  | ~700 per sampled page   |
+| PDF escalated easy page | Read tool vision (after a failed sample)     | ~700 per page           |
+| DOCX / PPTX      | python-docx / python-pptx                           | 0                       |
 
-**Decision rule**: Route to SCANNED first (avg_words < 10), before attempting any free extractor. Running PyMuPDF text extraction on a scanned PDF wastes time and produces PARTIAL status with 0 words — a silent failure.
+**Sample check**: 1 easy page in 10 per document (at least 1 if any easy page has >= 12 distinct tokens) is re-read with vision and compared with the PyMuPDF text. The sample fails if recall of PyMuPDF tokens < 65 % (1 - recall > 0.35), or if added tokens > 30 % of the transcription and >= 20. On failure, the document's remaining easy pages go to vision too, capped at 20 % of the run's vision budget. A passed sample leaves the PyMuPDF text as page text.
+
+**Vision budget**: at most 300 pages per invocation by default (user can override: "budget vision 150 pages"). Spending order inside a document: difficult pages, then sample, then escalation. Pages already parsed in incremental mode cost nothing. Once the budget is reached, extraction continues free and the unread pages are listed in `unverified_pages`.
+
+**Decision rule**: classify every page before extracting. Running PyMuPDF text extraction on a scanned page wastes time and gives 0 words, a silent failure. A document whose pages are all difficult behaves like a scanned PDF.
 
 **Detailed implementation, code, and edge cases**: see [references/pdf-routing.md](references/pdf-routing.md).
 
@@ -249,7 +205,7 @@ The manifest file `_parsed/_parse_manifest.json` is the single source of truth f
 
 See `examples/sample_manifest.json` for a complete example.
 
-Key manifest fields: `source_path`, `output_path`, `mtime`, `parsed_at`, `page_count`, `word_count`, `status` (OK/PARTIAL/FAILED/SKIP_*), `extractor`, `routing_classification`, `preanalysis`, `error`, `tree_status`, `tree_path`, `tree_generated_at`.
+Key manifest fields: `source_path`, `output_path`, `mtime`, `parsed_at`, `page_count`, `word_count`, `status` (OK/PARTIAL/FAILED/SKIP_*), `extractor`, `routing_classification` (descriptive label), `preanalysis`, `difficult_pages`, `sampled_pages`, `sample_check`, `escalated`, `vision_pages_read`, `unverified_pages`, `error`, `tree_status`, `tree_path`, `tree_generated_at`. Run level: `vision_budget`, `vision_pages_used`.
 
 Save manifest after **each file** (crash resilience). Use `mtime` comparison for cache invalidation.
 
@@ -264,7 +220,7 @@ After extraction, calculate average words per page and assign a quality status:
 | Status  | Condition                   | Meaning                                                                                           |
 | ------- | --------------------------- | ------------------------------------------------------------------------------------------------- |
 | OK      | avg >= 50 words/page        | Full extraction, reliable content                                                                 |
-| PARTIAL | avg 1-49 words/page         | Some content extracted but may be incomplete (scanned pages, image-heavy pages without Read tool) |
+| PARTIAL | avg 1-49 words/page, or difficult pages left unread (vision budget reached) | Some content extracted but may be incomplete (see `unverified_pages`) |
 | FAILED  | 0 words OR extraction error | No usable content. File logged in manifest with error message                                     |
 
 **FAILED files do NOT block the pipeline.** They are logged in the manifest and reported in the inventory. The user can manually review or provide alternative formats.
@@ -281,7 +237,7 @@ if near_zero:
     pct = len(near_zero) / max(len(partials), 1) * 100
     print(f"WARNING: {len(near_zero)} PARTIAL files have word_count <= 10 ({pct:.0f}% of partials)")
     print("These are likely scanned/image-based PDFs. Applying Read tool vision fallback.")
-    # → Re-route through Step 2a (SCANNED route) for all near_zero files
+    # → Re-route through Step 2a (difficult-page vision route) for all near_zero files, within the vision budget
 ```
 
 **Alert triggers** — investigate immediately if any of these are true after a full scan:
@@ -499,4 +455,4 @@ On every invocation, compare folder state with manifest:
 | 50 files    | ~3 minutes  | ~15 seconds             |
 | 100 files   | ~6 minutes  | ~20 seconds             |
 
-PyMuPDF text extraction handles ~90% of PDFs in seconds (zero tokens). Smart MIXED routing reduces Read tool usage by 70-90%. Token budget: ~700 tokens/Read tool page; 88% reduction vs naive routing (~137K tokens for a 126-file data room vs ~1.1M). Tree builder: ~120 ms, 0 tokens per eligible doc; ~2.5 s overhead for a 200-file data room with 20 eligible docs.
+PyMuPDF text extraction handles most PDF pages in seconds (zero tokens). Per-page routing sends only difficult pages and a 1-in-10 sample of easy pages to vision, capped at 300 pages per run by default. Token budget: ~700 tokens/Read tool page; 88% reduction vs naive routing (~137K tokens for a 126-file data room vs ~1.1M). Tree builder: ~120 ms, 0 tokens per eligible doc; ~2.5 s overhead for a 200-file data room with 20 eligible docs.
