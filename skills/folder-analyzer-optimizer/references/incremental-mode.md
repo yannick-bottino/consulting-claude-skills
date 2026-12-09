@@ -29,6 +29,10 @@ On every invocation, compare current folder state with manifest:
 
 **Lazy upgrade** : au premier run après ajout de la feature, les entrées sans champ `tree_status` génèrent uniquement le `.tree.json` éligible. Zero token, zero re-parse.
 
+### Vision budget in incremental mode
+
+UNCHANGED files cost nothing: their cached `.md`, `difficult_pages`, `sample_check` and `vision_pages_read` are kept as is. Only NEW and MODIFIED PDFs go through per-page routing and spend the run's vision budget (`vision_pages_used` counts this run only). A MODIFIED file is re-analyzed from scratch: its previous vision transcriptions are not reused.
+
 ### Incremental workflow
 
 ```text
@@ -58,11 +62,11 @@ Source: /path/to/folder
 Changes detected: 5 new | 2 modified | 1 deleted | 38 unchanged
 
 New files parsed:
-  + policies/new_policy_v2.pdf       TEXT-HEAVY -> pymupdf, OK
+  + policies/new_policy_v2.pdf       TEXT-HEAVY -> pymupdf, OK (0 vision pages)
                                      tree: SKIPPED_TOO_SHORT (12 pages)
   + contracts/addendum_2025.docx     python-docx, OK
                                      tree: SKIPPED_TOO_SHORT (3 pages)
-  + reports/Q1_2025.pdf              IMAGE-HEAVY -> read_tool, OK (4200 tokens)
+  + reports/Q1_2025.pdf              MIXED -> pymupdf+read_tool, OK (6 difficult, 1 sampled: passed)
                                      tree: SKIPPED_TOO_SHORT (8 pages)
   + contrats/SPA_v4.pdf              TEXT-HEAVY -> pymupdf, OK
                                      tree: OK (pymupdf_toc, 47 nodes, 3 levels)
@@ -85,7 +89,7 @@ Trees skipped:
 Deleted files cleaned:
   - old/draft_proposal.pdf            removed from _parsed/ and manifest
 
-Tokens consumed: 6,300 (new/modified Read tool pages only)
+Vision pages used: 9 / 300 (new/modified files only, ~6,300 tokens)
 Duration: 14 seconds
 Inventory updated: _parsed/_inventory.md
 ```

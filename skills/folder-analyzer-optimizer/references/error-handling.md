@@ -7,7 +7,9 @@
 | ----------------------------------------------- | --------- | ------------------------------------------------------------------- |
 | PyMuPDF extraction exception on a specific page | One file  | Log partial result for that page, continue with remaining pages. Do NOT mark as FAILED |
 | PyMuPDF cannot open file (encrypted, corrupted) | One file  | Log as FAILED in manifest with error message. Continue to next file |
-| Read tool fails on a PNG page                   | One page  | Log warning. Use PyMuPDF text for that page instead                 |
+| Read tool fails on a PNG page                   | One page  | Log warning. Use PyMuPDF text for that page instead. Add the page to `unverified_pages` |
+| Vision budget reached                           | Rest of run | Continue with free extraction. List unread pages in `unverified_pages`, set `sample_check = skipped` where no sample was read, status PARTIAL if difficult pages are unread |
+| Sample failed and escalation cap (20 % of budget) reached | One file | Keep PyMuPDF text for the remaining easy pages. Record them in `unverified_pages` |
 | python-docx/pptx exception                      | One file  | Log as FAILED in manifest. Continue                                 |
 | pip install fails                               | All files | Stop and ask user to install manually                               |
 | Disk full                                       | All files | Stop with clear error message                                       |
