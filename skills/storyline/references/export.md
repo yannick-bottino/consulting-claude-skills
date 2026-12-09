@@ -29,4 +29,6 @@ Rien trouvé : faire l'export neutre (section 3) et dire en une phrase qu'aucune
 - l'en-tête du fichier de storyline sans `points_ouverts` ni `angles_proposes`, mais avec un champ `points_ouverts_restants` (nombre) ;
 - le corps tel quel, à partir de `# Question directrice`, sans `# Cadres mobilisés`, `# Robustesse` ni `# Historique`.
 
+Ne pas demander de confirmation avant d'écrire l'export neutre, même avec des points ouverts : c'est un fichier local. L'écrire, puis dire dans la réponse combien de lignes portent la marque `[rédigé par le skill]` et qu'elles la gardent, et lister les points encore `ouvert` et les preuves `hypothese`.
+
 Ce format reste lisible par un humain et par n'importe quel générateur qu'on configurera plus tard.

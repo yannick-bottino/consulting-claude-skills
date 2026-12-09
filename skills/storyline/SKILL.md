@@ -27,8 +27,8 @@ Fait construire au consultant une storyline qui tient, avant toute slide. Le ski
 | `export` | Conversion du fichier de storyline vers le format d'un générateur de slides | `references/export.md` |
 
 - **Sans argument :** chercher un fichier `storyline-*.md` dans le dossier de mission. S'il existe, proposer de reprendre à l'étape notée dans son en-tête. Sinon, présenter les cinq commandes en une ligne chacune et attendre. Ne rien lancer seul.
-- **Demande claire en langage naturel :** router directement. « Aide-moi à structurer mon COPIL » mène à `create`. « Relis la storyline de Paul » mène à `review`. « Je ne sais pas par quel bout prendre ce sujet » mène à `angles`.
-- **Deux commandes possibles :** poser une seule question pour trancher.
+- **Demande claire en langage naturel :** router directement quand le verbe dit construire ou relire. « Construis la storyline de mon COPIL » mène à `create`. « Relis la storyline de Paul » mène à `review`. « Je ne sais pas par quel bout prendre ce sujet » mène à `angles`.
+- **Demande vague ou deux commandes possibles** (« aide-moi sur mon comité », sans dire s'il faut construire ou relire) : présenter les commandes en une ligne chacune et poser une seule question pour trancher, par exemple « tu pars de zéro ou tu as déjà un deck à relire ? ». Ne rien lancer avant la réponse.
 
 ## Passe de clarté
 

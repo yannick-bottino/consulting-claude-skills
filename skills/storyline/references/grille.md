@@ -16,7 +16,7 @@ Lu par `review` et par l'étape 6 de `create`. La grille est une conception prop
 | `fragile` | le point existe, mais un client le ferait vaciller |
 | `tombe` | le point manque ou se contredit |
 
-Chaque statut cite le passage exact (titre, phrase, identifiant) qui le justifie. Un statut sans citation n'est pas rendu. Pas de note chiffrée, pas de total : la grille n'est pas calibrée et un chiffre donnerait une fausse précision.
+Chaque statut cite entre guillemets le passage exact (titre, phrase, identifiant) qui le justifie. Un statut sans citation n'est pas rendu. Quand l'élément attendu manque, citer le passage qui occupe sa place (le titre ou le corps de slide le plus proche), jamais une paraphrase comme « aucun ». Pas de note chiffrée, pas de total : la grille n'est pas calibrée et un chiffre donnerait une fausse précision.
 
 ## 2. Grille en dix points
 
@@ -32,6 +32,8 @@ Chaque statut cite le passage exact (titre, phrase, identifiant) qui le justifie
 | 8 | Cohérence | Le résumé exécutif dit la même chose que le corps, dans le même ordre | le résumé est un sommaire, ou contredit une slide |
 | 9 | Audience | Ordre, densité et vocabulaire collent au décideur, à sa résistance, au format | deck lu construit comme un deck présenté, jargon pour un COMEX |
 | 10 | Contre-argument | L'objection la plus forte est identifiée et traitée | aucune objection anticipée |
+
+« Non évalué » ne s'emploie que pour les points 7 et 9, et seulement quand le décideur, la décision attendue ou le format manquent. Pour les huit autres points, un élément absent est `tombe` : pas de résumé exécutif fait tomber le point 8.
 
 Sur un deck existant, reconstituer d'abord la question, la pensée directrice et les arguments porteurs à partir du texte, en citant d'où on les tire. Si on ne peut pas les reconstituer, les points 1 et 2 sont `tombe`. C'est le diagnostic principal.
 

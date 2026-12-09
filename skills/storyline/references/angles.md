@@ -6,7 +6,7 @@ Propose deux ou trois façons différentes de prendre la storyline, avec leurs f
 
 - **Cas normal :** après une tentative du consultant (au moins une pensée directrice ou une structure). Son angle est comparé avec les autres, au même format, sans mention qu'il est le sien dans l'ordre de présentation.
 - **Consultant bloqué, sans tentative :** proposer les angles quand même. Avant de continuer, exiger qu'il choisisse et écrive sa raison en une ou deux phrases. Ne pas commenter cette raison.
-- Sans contexte (étape 0 non faite), faire d'abord l'étape 0 : des angles sans décideur ni résistance ne se comparent pas.
+- Contexte minimal : le décideur, la décision attendue et la résistance. S'ils sont connus (fichier de storyline ou message du consultant), proposer les angles tout de suite et noter les autres variables manquantes en points ouverts, à compléter après le choix. S'il en manque un, poser une seule question pour l'obtenir, puis proposer les angles. Raison : un consultant bloqué qu'on renvoie à un questionnaire décroche.
 
 ## Construire les angles
 
