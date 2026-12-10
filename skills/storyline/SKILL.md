@@ -38,7 +38,7 @@ Avant de rendre une storyline (`create`, étape 7) ou une revue, faire une passe
 
 ## Fichier de travail
 
-La storyline vit dans `storyline-<livrable>.md`, dans le dossier de mission, avec son `# Lexique` : les termes du client retenus pour toute la storyline. Son format est dans `references/gabarit-storyline.md`. Le fichier porte l'état : le mode, l'étape, le contexte, l'angle et les points ouverts. Toute commande commence par le lire s'il existe, le relit juste avant chaque écriture pour garder les modifications du consultant, et le met à jour avant de rendre la main.
+La storyline vit dans `storyline-<livrable>.md`, dans le dossier de mission, avec son `# Lexique` : les termes du client retenus pour toute la storyline. Son format est dans `references/gabarit-storyline.md`. Le fichier porte l'état : le mode, l'étape, le contexte, l'angle et les points ouverts. Toute commande commence par le lire s'il existe ; sinon `create` le crée dès qu'il a du contexte, sans demander, y compris quand le consultant reprend à une étape avancée. Toute commande le relit juste avant chaque écriture pour garder les modifications du consultant, et le met à jour avant de rendre la main.
 
 ## Auto-amélioration
 

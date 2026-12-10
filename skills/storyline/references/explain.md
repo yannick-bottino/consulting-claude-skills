@@ -33,7 +33,8 @@ Si une étape n'est pas encore tranchée dans le fichier, la règle de moment s'
 À toute étape, le consultant peut demander « pourquoi ? », « pourquoi ce cadre ? », « et si on faisait autrement ? » ou « explique ».
 
 - Étape déjà tranchée par le consultant : répondre au format détaillé pour le cadre de l'étape, puis reprendre le parcours où il était.
-- Étape pas encore tranchée : expliquer le cadre ou le test que le skill applique (pourquoi il s'applique, ce qu'il vérifie). Pour les alternatives, présenter deux à quatre options au gabarit d'`angles.md`, sans recommandation ni compromis comparés. Rappeler que la recommandation viendra après son choix.
+- Étape pas encore tranchée : présenter deux à quatre options au gabarit d'`angles.md`, sans recommandation ni compromis comparés, et rappeler que la recommandation viendra après son choix. Le consultant demande parfois pourquoi un cadre précis (« pourquoi une pyramide ? ») : ce cadre devient l'un des angles, au même gabarit et à la même longueur que les autres. Chaque cadre apparaît une seule fois ; une variante d'ordre direct ou indirect tient dans sa ligne « Cadre ». Raison : une section qui défend le cadre cité avant les autres ancre le consultant sur lui.
+- Pour un test que le skill applique à l'étape (ABT, MECE, lecture des titres), dire ce qu'il vérifie et pourquoi il s'applique au contexte. Un test n'est pas un choix du consultant : la règle de moment ne le concerne pas.
 - Une seule explication par demande. Ne pas enchaîner sur un cours.
 
 ## 4. Format compact et format détaillé
