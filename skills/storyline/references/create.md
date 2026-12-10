@@ -84,7 +84,7 @@ Tests :
 - Groupement déductif (chaîne de raisonnement) ou inductif (raisons parallèles) : le nommer. Une chaîne déductive longue casse si un seul maillon est contesté. Le signaler si la résistance est forte.
 - L'ouverture contient une complication. Sans complication, pas de tension.
 - Aucun argument ne porte sur un élément de `cadrage.hors_perimetre`. Citer l'argument et l'élément.
-- Livrable long (30 slides et plus, d'après `format` ou `patterns-livrables.md`) : suivre `patterns-livrables.md`, section « Livrables longs ». Le consultant décompose chaque argument porteur en sous-hypothèses, note chacune en importance et en capacité d'influence du décideur, et écarte avec une raison celles qui pèsent peu ou que personne ne peut faire bouger. Le skill demande la notation, il ne la fait pas en coach.
+- Livrable long (30 slides et plus, d'après `format` ou `patterns-livrables.md`) : suivre `patterns-livrables.md`, section « Livrables longs ». Le consultant décompose chaque argument porteur en sous-hypothèses, note chacune en importance et en capacité d'influence du décideur, et écarte avec une raison celles qui pèsent peu ou que personne ne peut faire bouger. Les écartées vont en annexe, dans la slide « Ce que nous n'avons pas creusé » ; chaque argument porteur gardé deviendra une section ouverte par sa slide de tête. Le dire au consultant quand on lui demande la notation. Le skill demande la notation, il ne la fait pas en coach.
 
 ### Étape 5 : ghost deck
 Le consultant écrit, sous chaque argument porteur, les slides (`### [An.m]`) en titres d'action, et sous chaque slide les preuves attendues avec leur statut.

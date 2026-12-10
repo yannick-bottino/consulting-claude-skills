@@ -218,6 +218,7 @@ Synthèse de conception, sans source unique. Forcer le choix d'un archétype ava
 ### Arbre d'hypothèses et élagage
 - [SECONDAIRE] Conn & McLean décrivent la désagrégation du problème en arbre, puis l'élagage des branches selon leur importance et la capacité à les faire bouger (rapporté par des synthèses). La notation à trois niveaux et la slide « Ce que nous n'avons pas creusé » sont des conventions de ce skill.
 - Mécanique : chaque argument porteur se décompose en sous-hypothèses vérifiables, notées importance (haute, moyenne, faible) et influence du décideur (haute, moyenne, faible). Une sous-hypothèse faible sur l'un des deux axes est écartée avec sa raison, et rejoint l'annexe.
+- Nuance : l'axe influence vise les leviers d'action. Un fait externe que le décideur ne peut pas changer (une réglementation, un marché) reste une preuve légitime s'il soutient la pensée directrice. On l'écarte seulement s'il pèse peu, pas parce qu'il échappe au décideur.
 - Choisir : livrable long, diagnostic, question large avec plusieurs inconnues.
 - Éviter : livrable court, où l'élagage se fait déjà à l'étape 4.
 - Signal d'échec : toutes les sous-hypothèses gardées ; branche écartée sans raison ; branche importante écartée en silence parce qu'elle dérange.
