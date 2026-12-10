@@ -130,7 +130,7 @@ Tout test indicatif qui échoue, et que le consultant choisit de ne pas corriger
 
 S'applique à toute étape, dès qu'une preuve arrive (le consultant apporte une analyse, ou reprend la storyline en milieu de mission).
 
-1. Demander au consultant le verdict de l'argument porteur que la preuve soutient : `confirme`, `revise` (vrai, avec une autre taille, un autre périmètre ou un autre délai) ou `refute`. En coach, le consultant tranche. En express, le skill propose un verdict marqué `[rédigé par le skill]`, et le consultant le confirme.
+1. Demander au consultant le verdict de l'argument porteur que la preuve soutient : `confirme`, `revise` (vrai, avec une autre taille, un autre périmètre ou un autre délai) ou `refute`. Avant le verdict, décrire l'écart entre l'hypothèse et la donnée (taille, périmètre, délai) sans qualifier l'argument de vrai ou de faux. En coach, le consultant tranche. En express, le skill propose un verdict marqué `[rédigé par le skill]`, et le consultant le confirme.
 2. L'écrire sous l'argument (`> verdict : ...`, `gabarit-storyline.md`) avec une note d'une ligne et la source.
 3. Un argument `revise` ou `refute` ne garde pas son titre d'origine, ni les titres de slides qui le portent. Citer chaque titre concerné et demander au consultant de le réécrire d'après la donnée. Ne pas le réécrire à sa place en coach.
 4. Demander si la pensée directrice tient encore. Si elle tombe ou change, revenir à l'étape 2. Si une preuve éliminatoire se révèle fausse, son argument passe `refute` : revenir à l'étape 4 pour le remplacer ou le retirer.
