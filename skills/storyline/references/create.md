@@ -36,7 +36,7 @@ En express, finir par la passe de clarté (`passe-clarte.md`) sur les lignes que
 ## 3. Étapes
 
 ### Étape 0 : contexte
-Suivre `contexte.md`. Créer le fichier de storyline avec l'en-tête. Indicative en coach comme en express, mais toute variable vide devient un point ouvert.
+Suivre `contexte.md`. Créer le fichier de storyline avec l'en-tête, dans le dossier courant, sauf si le consultant a désigné un autre dossier de mission. Écrire sans demander de confirmation : c'est un fichier de travail local. Indicative en coach comme en express, mais toute variable vide devient un point ouvert.
 
 ### Étape 1 : question directrice (bloquante en coach)
 Le consultant écrit une question, pas un sujet.

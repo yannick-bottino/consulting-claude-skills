@@ -28,7 +28,7 @@ Lu à l'étape 0 de `create` et au début de `review`. Le contexte choisit le ca
 
 - `decideur` vaut « le COMEX » ou « le client » : demander qui, dans ce groupe, fait basculer la décision.
 - `decision_attendue` est un verbe d'information (« présenter », « faire le point ») : demander ce que le décideur doit faire différemment après la réunion.
-- `croyance_actuelle` ou `resistance` est vide ou `supposee` : c'est un trou de mission avant d'être un trou de storyline. Proposer un questionnaire sponsor (section suivante). Le point ouvert reste `ouvert` jusqu'à la réponse.
+- `croyance_actuelle` ou `resistance` est vide ou `supposee` : c'est un trou de mission avant d'être un trou de storyline. Proposer un questionnaire sponsor (section suivante) et poser, dans la même réponse, la première question sur l'envoi. Le point ouvert reste `ouvert` jusqu'à la réponse.
 - `resistance` forte et `format` présenté sans pré-alignement : signaler le risque de surprise en réunion. Le préalignement individuel avant un comité est une pratique courante, non sourcée.
 
 ## Questionnaire sponsor
