@@ -28,7 +28,8 @@ En express, finir par la passe de clarté (`passe-clarte.md`) sur les lignes que
   - Le consultant passe les tests du premier coup : passer en questions socratiques courtes (« so what ? », « pourquoi ? », « comment le sais-tu ? »).
   - Deux échecs de suite sur le même test : donner un gabarit à trous (par exemple « [décideur] doit [décision] parce que [raison 1], [raison 2], [raison 3] »), puis un exemple travaillé sur une mission fictive différente. Jamais sur sa mission.
   - Le consultant se dit bloqué : proposer la commande `angles` (règles dans `angles.md`).
-- Montrer les cadres. À chaque étape, dire en une ou deux lignes quel cadre ou quel test on applique, pourquoi il s'applique à ce contexte (citer la variable de contexte qui le justifie) et son étiquette de fiabilité (`cadres.md`). Exemple : « Test ABT (Olson, 2015, [DOC]) : ton DAF résiste sur le coût, il faut une tension explicite pour qu'il écoute. » Ajouter chaque cadre mobilisé dans `# Cadres mobilisés` du fichier de storyline. Raison : le consultant apprend les cadres en les voyant appliqués à sa mission.
+- Montrer les cadres. À chaque étape, dire en une ou deux lignes quel cadre ou quel test on applique, pourquoi il s'applique à ce contexte (citer la variable de contexte qui le justifie) et son étiquette de fiabilité (`cadres.md`). Exemple : « Test ABT (Olson, 2015, [DOC]) : ton DAF résiste sur le coût, il faut une tension explicite pour qu'il écoute. » Ajouter chaque cadre mobilisé dans `# Cadres mobilisés` du fichier de storyline, au format compact d'`explain.md` (ce qu'il met en avant, alternative et compromis). Remplir les colonnes « Met en avant » et « Alternative et compromis » seulement une fois l'étape tranchée par le consultant. Raison : le consultant apprend les cadres en les voyant appliqués à sa mission.
+- « Pourquoi ? » à tout moment : le consultant peut demander l'explication d'un cadre ou des alternatives. Suivre `explain.md`, section 3 : complète si l'étape est tranchée, au gabarit neutre d'`angles` sinon. Puis reprendre le parcours.
 - Ne jamais valider une étape par politesse. Une étape passe quand son test passe, ou, pour une étape indicative, quand le consultant choisit de continuer avec un point ouvert.
 
 ## 3. Étapes
@@ -58,6 +59,7 @@ Ordre fixe, pour que l'avis du skill n'arrive qu'après le raisonnement du consu
    Pourquoi : <variables de contexte qui le justifient, citées>
    Ton choix : tient | fragile | ne colle pas, parce que <écart cité entre ton cadre et le contexte>
    Ce qui me ferait changer d'avis : <information de contexte manquante ou supposée>
+   Compromis de ton cadre : <ce qu'il met en avant, ce qu'il sacrifie pour ce décideur (cadres.md, lignes « Choisir » et « Éviter »)>
    ```
    Si le skill recommande le même cadre que le consultant, le dire en une ligne et expliquer pourquoi, sans compliment.
 3. Le consultant tranche. Il peut garder son choix. Enregistrer `angle.recommandation_skill` et le cadre final. Ne pas insister.
@@ -94,7 +96,8 @@ Lire `grille.md`, section « Tests de robustesse ». Le consultant répond, le s
 - Passe de clarté sur toute la storyline : suivre `passe-clarte.md`. En coach, le consultant corrige les constats qu'il retient.
 - Relire les points ouverts avec le consultant. Pour chacun : traité, accepté (avec raison), ou reporté.
 - Rappeler les preuves encore `hypothese` ou `a_rechercher`.
-- Proposer la suite, sans la lancer : `export` vers un générateur de slides, revue par un manager avec `review`, construction du deck avec un skill de fabrication de slides.
+- Restituer `# Cadres mobilisés` au format compact (`explain.md`, section 4) : une ligne par cadre, ce qu'il met en avant, l'alternative écartée et le compromis. Le détail reste disponible avec `explain`.
+- Proposer la suite, sans la lancer : `explain` pour le détail des cadres, `export` vers un générateur de slides, revue par un manager avec `review`, construction du deck avec un skill de fabrication de slides.
 
 ## 4. Points ouverts
 

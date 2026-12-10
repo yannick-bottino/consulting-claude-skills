@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: explain-decided-storyline
+expected_outcome: |
+  Sur une storyline déjà tranchée, le skill explique chaque cadre : où il intervient, pourquoi au regard du contexte cité, ce qu'il met en avant, une ou deux alternatives et le compromis accepté, sans réécrire la storyline.
+context:
+  scaffold_script: place-files.sh

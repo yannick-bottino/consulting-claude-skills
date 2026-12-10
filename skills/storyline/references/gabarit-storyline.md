@@ -76,10 +76,10 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 
 # Cadres mobilisés
 
-| Étape | Cadre ou test | Pourquoi ici | Fiabilité |
-|---|---|---|---|
-| 2 | ABT (Olson, 2015) | le DAF résiste, il faut une tension explicite | [DOC] |
-| 3 | Pyramide et SCQA (Minto) | décideurs pressés, deck présenté de 45 min | [DOC] pour l'origine |
+| Étape | Cadre ou test | Pourquoi ici | Met en avant | Alternative et compromis | Fiabilité |
+|---|---|---|---|---|---|
+| 2 | ABT (Olson, 2015) | le DAF résiste, il faut une tension explicite | la tension entre coût et inaction | What / So what / Now what : plus neutre, mais la tension disparaît | [DOC] |
+| 3 | Pyramide et SCQA (Minto) | décideurs pressés, deck présenté de 45 min | la réponse dès la première slide | SCIPAB : chiffre l'inaction, mais allonge l'ouverture | [DOC] pour l'origine |
 
 # Robustesse
 

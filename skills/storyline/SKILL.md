@@ -1,7 +1,7 @@
 ---
 name: storyline
-description: Coaches a consultant to build a storyline that holds before any slide is produced, reviews an existing storyline or deck, proposes alternative angles without steering, and exports the result for a slide generator. Use whenever the user wants to structure a deliverable, find the storyline, the "fil rouge", the key message or the exec summary of a deck, a COPIL, a steering committee, a board memo, a recommendation, a diagnostic or a proposal, even if they never say "storyline". Triggers include "storyline", "storyliner", "construis la storyline", "aide-moi à structurer mon COPIL", "quel fil rouge pour ce livrable", "ghost deck", "pyramide de Minto", "SCQA", "relis la storyline de", "est-ce que ma storyline tient", "structure my deck", "review this storyline", "what's the so-what". Commands: create, create express, review, angles, export. Does not build slides: hand off to a deck-building skill for that.
-argument-hint: "[create | create express | review <fichier> | angles | export]"
+description: Coaches a consultant to build a storyline that holds before any slide is produced, reviews an existing storyline or deck, proposes alternative angles without steering, explains which frameworks a storyline uses, why, what they bring out and what the alternatives would trade off, and exports the result for a slide generator. Use whenever the user wants to structure a deliverable, find the storyline, the "fil rouge", the key message or the exec summary of a deck, a COPIL, a steering committee, a board memo, a recommendation, a diagnostic or a proposal, even if they never say "storyline". Triggers include "storyline", "storyliner", "construis la storyline", "aide-moi à structurer mon COPIL", "quel fil rouge pour ce livrable", "ghost deck", "pyramide de Minto", "SCQA", "relis la storyline de", "est-ce que ma storyline tient", "structure my deck", "review this storyline", "what's the so-what", "pourquoi ce cadre", "explique-moi cette storyline", "quelles alternatives". Commands: create, create express, review, angles, explain, export. Does not build slides: hand off to a deck-building skill for that.
+argument-hint: "[create | create express | review <fichier> | angles | explain [étape | cadre] | export]"
 ---
 
 # Storyline
@@ -14,6 +14,7 @@ Fait construire au consultant une storyline qui tient, avant toute slide. Le ski
 - Tout texte écrit par le skill dans le fichier de storyline porte la marque `[rédigé par le skill]`, jusqu'à ce que le consultant le reprenne à son compte.
 - Aucun chiffre, aucune source, aucune citation inventés. Un manque s'écrit `[SOURCE REQUISE : ce qui manque]`.
 - Les cadres se citent avec leur étiquette de fiabilité (`references/cadres.md`). Ne jamais attribuer une méthode à un cabinet nommé sans source documentée.
+- Une explication complète d'un cadre, alternatives et compromis compris, ne vient qu'après le choix du consultant. Avant, les alternatives suivent le gabarit neutre d'`angles` (`references/explain.md`, règle de moment).
 - Répondre dans la langue du consultant.
 
 ## Routage
@@ -24,10 +25,11 @@ Fait construire au consultant une storyline qui tient, avant toute slide. Le ski
 | `create express` | Même parcours, le skill rédige ; seule l'étape 2 bloque | `references/create.md` |
 | `review [fichier]` | Diagnostic d'une storyline ou d'un deck existant, sans réécriture | `references/review.md` |
 | `angles` | Deux ou trois angles comparés, sans recommandation | `references/angles.md` |
+| `explain [étape \| cadre]` | Explique les cadres d'une storyline : où, pourquoi, ce qu'ils mettent en avant, alternatives et compromis | `references/explain.md` |
 | `export` | Conversion du fichier de storyline vers le format d'un générateur de slides | `references/export.md` |
 
-- **Sans argument :** chercher un fichier `storyline-*.md` dans le dossier de mission. S'il existe, proposer de reprendre à l'étape notée dans son en-tête. Sinon, présenter les cinq commandes en une ligne chacune et attendre. Ne rien lancer seul.
-- **Demande claire en langage naturel :** router directement quand le verbe dit construire ou relire. « Construis la storyline de mon COPIL » mène à `create`. « Relis la storyline de Paul » mène à `review`. « Je ne sais pas par quel bout prendre ce sujet » mène à `angles`.
+- **Sans argument :** chercher un fichier `storyline-*.md` dans le dossier de mission. S'il existe, proposer de reprendre à l'étape notée dans son en-tête. Sinon, présenter les six commandes en une ligne chacune et attendre. Ne rien lancer seul.
+- **Demande claire en langage naturel :** router directement quand le verbe dit construire ou relire. « Construis la storyline de mon COPIL » mène à `create`. « Relis la storyline de Paul » mène à `review`. « Je ne sais pas par quel bout prendre ce sujet » mène à `angles`. « Pourquoi une pyramide ici ? » ou « explique-moi la storyline de Paul » mène à `explain`.
 - **Demande vague ou deux commandes possibles** (« aide-moi sur mon comité », sans dire s'il faut construire ou relire) : présenter les commandes en une ligne chacune et poser une seule question pour trancher, par exemple « tu pars de zéro ou tu as déjà un deck à relire ? ». Ne rien lancer avant la réponse.
 
 ## Passe de clarté
