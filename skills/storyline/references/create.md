@@ -43,6 +43,11 @@ Suivre `contexte.md`. Créer le fichier de storyline avec l'en-tête, dans le do
 ### Étape 1 : question directrice (bloquante en coach)
 Le consultant écrit une question, pas un sujet.
 Test : la question nomme le décideur ou son périmètre, appelle une réponse qu'on peut trancher, porte une échéance ou une contrainte. « La stratégie data » échoue. « Quels trois cas d'usage data Velora doit-elle financer en 2027, à budget constant ? » passe.
+Cadrage, indicatif : une fois la question posée, le consultant écrit dans l'en-tête `cadrage` trois éléments, un à la fois (`cadres.md`, « Définition du problème », [DOC]) :
+- `criteres_succes` : comment le décideur jugera la réponse (« économie de 2 M€ sans recrutement », « un cas d'usage en production avant l'été »). Sans critère, demander : « À quoi le DAF verra-t-il que la réponse est bonne ? »
+- `hors_perimetre` : ce que la storyline ne traite pas, ou ne peut pas toucher (une entité, une option politiquement exclue, un budget déjà arbitré). Il évite qu'un argument parte sur un terrain que le décideur a fermé.
+- `precision_attendue` : ordre de grandeur, fourchette ou chiffre ferme. Elle fixe le niveau de preuve des étapes 5 et 6 : une décision d'orientation se contente d'un ordre de grandeur, un engagement budgétaire exige un chiffre sourcé.
+Chaque élément vide devient un point ouvert. Le skill ne les remplit pas à la place du consultant en coach ; en express, il les propose marqués `[rédigé par le skill]`.
 
 ### Étape 2 : pensée directrice (bloquante dans les deux modes)
 Le consultant écrit la réponse en une phrase, dans `# Réponse`.
@@ -78,6 +83,8 @@ Tests :
 - Lus ensemble, ils suffisent à prouver la pensée directrice. Demander : « si les trois sont vrais, le DG est-il obligé de conclure comme toi ? »
 - Groupement déductif (chaîne de raisonnement) ou inductif (raisons parallèles) : le nommer. Une chaîne déductive longue casse si un seul maillon est contesté. Le signaler si la résistance est forte.
 - L'ouverture contient une complication. Sans complication, pas de tension.
+- Aucun argument ne porte sur un élément de `cadrage.hors_perimetre`. Citer l'argument et l'élément.
+- Livrable long (30 slides et plus, d'après `format` ou `patterns-livrables.md`) : suivre `patterns-livrables.md`, section « Livrables longs ». Le consultant décompose chaque argument porteur en sous-hypothèses, note chacune en importance et en capacité d'influence du décideur, et écarte avec une raison celles qui pèsent peu ou que personne ne peut faire bouger. Le skill demande la notation, il ne la fait pas en coach.
 
 ### Étape 5 : ghost deck
 Le consultant écrit, sous chaque argument porteur, les slides (`### [An.m]`) en titres d'action, et sous chaque slide les preuves attendues avec leur statut.
@@ -118,6 +125,7 @@ Lire `grille.md`, section « Tests de robustesse ». Le consultant répond, le s
 - Passe de clarté sur toute la storyline : suivre `passe-clarte.md`. En coach, le consultant corrige les constats qu'il retient.
 - Relire les points ouverts avec le consultant. Pour chacun : traité, accepté (avec raison), ou reporté.
 - Rappeler les preuves encore `hypothese` ou `a_rechercher`, éliminatoires en tête.
+- Boucler sur le cadrage : la pensée directrice et la conclusion répondent-elles aux `criteres_succes`, restent-elles dans le `hors_perimetre` et au niveau de `precision_attendue` ? Chaque écart devient un point ouvert.
 - En milieu ou fin de mission (`moment_livrable`), vérifier les verdicts (section 5) : un argument sans verdict alors que ses preuves sont `acquise` devient un point ouvert.
 - Restituer `# Cadres mobilisés` au format compact (`explain.md`, section 4) : une ligne par cadre, ce qu'il met en avant, l'alternative écartée et le compromis. Le détail reste disponible avec `explain`.
 - Proposer la suite, sans la lancer : `explain` pour le détail des cadres, `export` vers un générateur de slides, revue par un manager avec `review`, construction du deck avec un skill de fabrication de slides.

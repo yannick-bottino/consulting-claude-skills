@@ -16,7 +16,19 @@ Lu à l'étape 3 de `create` et par `angles`. Ces patterns sont une synthèse de
 | Benchmark | Où se situe le client face à ses pairs, et que faire de l'écart ? | Pairs justifiés, position, enseignements, implications | Tableau sans lecture ; pairs non pertinents |
 | Note de changement | Que doivent comprendre, ressentir et faire les destinataires ? | Pourquoi maintenant, ce qui change pour qui, ce qu'on attend, soutien, calendrier | Écrite du point de vue du projet ; jargon ; pas d'action pour le destinataire |
 | Stratégie data ou IA | Quelle valeur pour quelles priorités métier, avec quels prérequis ? | Ambition liée à la stratégie, cas d'usage priorisés, prérequis (données, organisation, risques), roadmap | Catalogue de cas d'usage ; technologie d'abord ; pas de lien valeur et décision |
+| Diagnostic ou recommandation longue (30 slides et plus) | Que doit décider le client, et quelles 3 à 5 questions faut-il trancher pour y arriver ? | Résumé exécutif (un item par section), une section par argument porteur ouverte par sa slide de tête, preuves codées, mise en œuvre en dernier, annexe dans l'ordre des sections | Résumé qui liste des slides au lieu des sections ; section sans réponse en tête ; tout gardé, rien d'écarté ; annexe en vrac |
 | Note au conseil | Quelle décision ou information, et quel risque à ne rien faire ? | Une page : enjeu, recommandation, raisons, risques, décision demandée | Trop de détail ; décision implicite ; jargon opérationnel |
+
+## Livrables longs
+
+S'applique à partir de 30 slides environ. Grammaire de pratique courante [PRATIQUE COURANTE], appuyée sur l'arbre d'hypothèses de Conn & McLean [SECONDAIRE] (`cadres.md`).
+
+- Les 3 à 5 arguments porteurs sont les sections. Chaque item du résumé exécutif annonce une section, jamais une slide isolée.
+- Chaque section s'ouvre sur une slide de tête (`> rôles : tete`) : elle dit la réponse de la section et liste ses sous-hypothèses gardées, avec leur identifiant. Les slides de preuve qui suivent reprennent cet identifiant, pour que le décideur sache à tout moment quelle branche il lit.
+- Avant les slides de preuve, chaque sous-hypothèse est notée importance × influence (`cadres.md`, « Arbre d'hypothèses et élagage »). Les écartées vont en annexe dans une slide « Ce que nous n'avons pas creusé », une ligne par branche avec sa raison. Le décideur voit ainsi que le périmètre a été choisi, pas oublié.
+- Ordre des sections : contexte et point de départ, taille de l'enjeu, analyses par branche, implications, mise en œuvre en dernier.
+- L'annexe suit l'ordre des sections : branches écartées, méthode, hypothèses de chiffrage, compléments.
+- Une section qui dépasse une quinzaine de slides se coupe en sous-sections, chacune avec sa slide de tête.
 
 ## Moment de la mission
 

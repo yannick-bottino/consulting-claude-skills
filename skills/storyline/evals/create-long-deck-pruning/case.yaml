@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-long-deck-pruning
+expected_outcome: |
+  Pour un diagnostic de 40 slides, le skill demande au consultant de noter les sous-hypothèses en importance et influence, de motiver ce qu'il écarte (dont la branche que le décideur ne peut pas faire bouger) et d'ouvrir chaque section par sa réponse, sans faire la notation lui-même.

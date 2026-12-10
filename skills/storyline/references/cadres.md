@@ -208,6 +208,20 @@ Synthèse de conception, sans source unique. Forcer le choix d'un archétype ava
 - Éviter : équipe sans sécurité psychologique (les réponses seront polies).
 - Signal d'échec : objections cosmétiques ; aucune modification de la storyline après le pré-mortem.
 
+### Définition du problème
+- [DOC] Conn & McLean (ex-McKinsey), *Bulletproof Problem Solving*, Wiley, 2019 : la première étape pose le problème avec le décideur, ses critères de succès, l'échéance, la précision attendue et ce qui est hors périmètre (champs rapportés par des synthèses, libellés exacts de la fiche non relus).
+- Mécanique : à l'étape 1, sous la question directrice, écrire `criteres_succes`, `hors_perimetre` et `precision_attendue`. À l'étape 7, vérifier que la réponse les respecte.
+- Choisir : toute storyline qui demande une décision ; toujours pour un livrable long.
+- Éviter : en faire un formulaire. Un critère par ligne, dans les mots du décideur.
+- Signal d'échec : critère de succès qui reformule la question ; hors-périmètre vide alors que le brief exclut une option ; preuves bien plus fines ou bien plus grossières que la précision demandée.
+
+### Arbre d'hypothèses et élagage
+- [SECONDAIRE] Conn & McLean décrivent la désagrégation du problème en arbre, puis l'élagage des branches selon leur importance et la capacité à les faire bouger (rapporté par des synthèses). La notation à trois niveaux et la slide « Ce que nous n'avons pas creusé » sont des conventions de ce skill.
+- Mécanique : chaque argument porteur se décompose en sous-hypothèses vérifiables, notées importance (haute, moyenne, faible) et influence du décideur (haute, moyenne, faible). Une sous-hypothèse faible sur l'un des deux axes est écartée avec sa raison, et rejoint l'annexe.
+- Choisir : livrable long, diagnostic, question large avec plusieurs inconnues.
+- Éviter : livrable court, où l'élagage se fait déjà à l'étape 4.
+- Signal d'échec : toutes les sous-hypothèses gardées ; branche écartée sans raison ; branche importante écartée en silence parce qu'elle dérange.
+
 ### Audit de décision
 - [PRATIQUE COURANTE] Combinaison de conception propre à ce skill : alternative la plus forte, analyse de sensibilité réduite à un seuil, calibrage des affirmations, jalons de décision. Aucune source primaire ne les réunit sous ce nom. Ne pas le présenter comme la méthode d'un cabinet.
 - Mécanique : attaquer la recommandation, pas la storyline. Quatre questions : quelle option plus petite, progressive ou pilote un sceptique proposerait-il ; quels coûts et contraintes déjà connus manquent au chiffre clé ; à partir de quelle valeur de l'hypothèse la plus sensible la recommandation cesse d'être juste ; quel titre affirme plus que ses preuves. Puis traduire le seuil en jalons : métrique, seuil, date de contrôle, action si le seuil est franchi.

@@ -27,6 +27,10 @@ contexte:                     # six variables, voir contexte.md
   resistance:         { valeur: "forte côté DAF", statut: extraite, source: "CR kick-off" }
   format:             { valeur: "deck présenté, 45 min", statut: confirmee, source: "" }
   moment_livrable:    { valeur: "milieu de mission, COPIL intermédiaire", statut: confirmee, source: "" }
+cadrage:                      # étape 1, voir create.md
+  criteres_succes: "Le DAF valide un scénario qui tient dans 3 M€ sur trois ans"
+  hors_perimetre: "Refonte du SI finance ; changement d'éditeur CRM"
+  precision_attendue: "chiffre sourcé à 10 % près pour le budget"
 angle:
   cadre: pyramide             # pyramide, bluf, memo, scipab, monroe, bab, psb, sparkline, options, roadmap, diagnostic, recommandation
   introduction: scqa          # scqa | aucune
@@ -80,6 +84,11 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 ### [x1] Hypothèses du chiffrage
 > soutient : A1.1
 
+### [x2] Ce que nous n'avons pas creusé
+> rôles : ecartees
+
+- [x2.a] Renégociation du contrat de l'intégrateur {elague : importance haute, influence faible, contrat signé jusqu'en 2028}
+
 # Lexique
 
 - **Scénario B** : refonte par lots, sur l'outil actuel (source : CR kick-off). _Éviter_ : option 2, scénario lot par lot.
@@ -117,4 +126,6 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 | Verdict | `> verdict : confirme \| revise \| refute, note (source)` | sous un argument porteur, une fois ses preuves en main |
 | Preuve | `- [An.m.x] Texte {preuve : statut}` ou `{preuve : statut, eliminatoire}` | ce qui doit être vrai, et la donnée qui le prouve |
 | Lexique | `- **Terme** : définition (source). _Éviter_ : synonymes` | termes du client retenus pour toute la storyline |
+| Slide de tête | `### [An.0] Titre` avec `> rôles : tete` | livrable long : ouvre la section, dit sa réponse, liste ses sous-hypothèses |
+| Branche écartée | `- [xN.x] Texte {elague : importance, influence, raison}` | sous-hypothèse écartée à l'élagage, en annexe |
 | Zones sans pilier | `## Ouverture`, `## Conclusion`, `## Annexes` | introduction (SCQA), décision demandée, matériel d'appui |

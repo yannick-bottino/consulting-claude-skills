@@ -22,14 +22,14 @@ Chaque statut cite entre guillemets le passage exact (titre, phrase, identifiant
 
 | # | Point | Ce qu'on vérifie | Tombe typiquement quand |
 |---|---|---|---|
-| 1 | Question directrice | Une question tranchable, pour un décideur, avec une échéance ou une contrainte | c'est un sujet (« la stratégie data ») |
+| 1 | Question directrice | Une question tranchable, pour un décideur, avec une échéance ou une contrainte ; des critères de succès et un hors-périmètre posés | c'est un sujet (« la stratégie data ») ; `fragile` si aucun critère de succès ni hors-périmètre n'est posé |
 | 2 | Pensée directrice | Une phrase, une affirmation contestable, qui répond à la question | c'est un constat neutre ou une promesse de méthode |
 | 3 | Lecture des titres | Les titres seuls, dans l'ordre, racontent toute l'histoire | il faut lire le corps des slides pour comprendre, ou un titre s'appuie sur une notion, un sigle ou un nom (« scénario B ») qu'aucun titre précédent n'a posé |
 | 4 | Titres d'action | Chaque titre est une phrase qui dit une conclusion (« so what »), un seul message, une forme qui varie d'un titre à l'autre | titres de sujet (« Benchmark », « Contexte ») ; titre qui relit les chiffres du graphique sans dire ce qu'ils changent ; deux constats joints par « et » ; mot de comptage (« trois leviers ») qui ne correspond pas au contenu ; le même moule (« X, donc Y ») sur trois titres de suite |
 | 5 | Arguments porteurs | 3 à 5, de même nature, sans recouvrement, suffisants ensemble | liste hétérogène, case « autres », un argument qui en contient deux |
 | 6 | Preuves | Chaque affirmation a une preuve identifiée, ou est marquée hypothèse, et n'affirme pas plus que sa preuve | chiffres sans source, affirmations nues ; titre ou pensée directrice qui dépasse ce que la preuve établit ; un titre maintient une hypothèse que les données ont infirmée |
 | 7 | Décision demandée | La fin dit au décideur ce qu'il doit décider ou faire ; si la décision engage des ressources, les jalons qui la feraient revoir (métrique, seuil, date, action) | « prochaines étapes » génériques, aucune décision ; jalons absents ou rangés en annexe |
-| 8 | Cohérence | Le résumé exécutif dit la même chose que le corps, dans le même ordre | le résumé est un sommaire, ou contredit une slide |
+| 8 | Cohérence | Le résumé exécutif dit la même chose que le corps, dans le même ordre ; dans un livrable long, un item par section et une slide de tête par section | le résumé est un sommaire, ou contredit une slide ; le résumé liste des slides ; une section commence sans dire sa réponse |
 | 9 | Audience | Ordre, densité et vocabulaire collent au décideur, à sa résistance, au format | deck lu construit comme un deck présenté, jargon pour un COMEX, deux mots pour la même chose, termes du cabinet à la place de ceux du client |
 | 10 | Contre-argument | L'objection la plus forte et l'alternative la plus forte sont identifiées et traitées | aucune objection anticipée ; aucune option plus petite, progressive ou pilote comparée à la recommandation |
 
