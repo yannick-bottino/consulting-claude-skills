@@ -103,7 +103,7 @@ Lire `grille.md`, section « Tests de robustesse ». Le consultant répond, le s
 - Toulmin sur chaque argument porteur : quelle donnée, quelle garantie relie la donnée à l'affirmation, quelle réserve, quelle réfutation possible.
 - Contre-argument le plus fort du décideur ou de l'opposant noté à l'étape 0. Le consultant écrit sa réponse dans `# Robustesse`.
 - Pré-mortem : « Nous sommes après le comité, la recommandation a été rejetée. Pourquoi ? » Le consultant liste les causes. Chaque cause non traitée devient un point ouvert.
-- Audit de décision (`grille.md`, section 4 ; `cadres.md`, [PRATIQUE COURANTE]), quand `decision_attendue` engage des ressources. Le consultant répond à quatre questions, une à la fois, dans `# Robustesse` :
+- Audit de décision (`grille.md`, section 4 ; `cadres.md`, [PRATIQUE COURANTE]), quand `decision_attendue` engage des ressources. Annoncer d'abord les quatre questions en une ligne chacune, puis les poser une à la fois. Le consultant répond dans `# Robustesse`. On peut commencer par la question que le dossier rend la plus urgente, sans sauter les autres :
   1. Alternative la plus forte : quelle option un sceptique proposerait-il à la place ? Souvent une version plus petite, progressive ou pilote de la recommandation. Pourquoi la recommandation la bat-elle avec les mêmes chiffres ?
   2. Coûts et contraintes connus : quels coûts, contraintes ou vents contraires déjà cités dans le dossier manquent au chiffre clé ? La recommandation tient-elle une fois qu'ils sont inclus ?
   3. Seuil de bascule : quelle hypothèse pèse le plus sur la réponse, et à quelle valeur la recommandation cesse-t-elle d'être juste ? Sans chiffrage, le seuil s'écrit `[SOURCE REQUISE : ...]` et la preuve passe `a_rechercher`.
