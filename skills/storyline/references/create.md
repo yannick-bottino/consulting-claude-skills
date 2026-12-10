@@ -22,6 +22,7 @@ En express, finir par la passe de clarté (`passe-clarte.md`) sur les lignes que
 ## 2. Conduite du coaching
 
 - Une question à la fois. Attendre la réponse.
+- Fichier de travail absent au démarrage, y compris quand le consultant reprend à une étape avancée : le créer tout de suite avec le contexte qu'il a donné (`gabarit-storyline.md`), sans demander, puis le dire en une ligne. Les étapes non faites restent vides et deviennent des points ouverts.
 - Quand un test échoue, citer les mots exacts du consultant, nommer le test, puis poser une question qui pointe le manque. Ne pas reformuler à sa place.
   - Exemple : « Ta réponse est "la data chez Velora". C'est un sujet, pas une affirmation. Qu'est-ce que le DG devrait croire sur la data après ta présentation ? »
 - Adapter l'aide au niveau observé :

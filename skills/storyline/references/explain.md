@@ -20,13 +20,13 @@ Un choix compte comme fait quand il est écrit dans le fichier de storyline : `a
 2. Pour chaque cadre ou test listé dans `# Cadres mobilisés`, ou reconstitué, produire le format détaillé de la section 4. Ordre : celui des étapes.
 3. Sources : `cadres.md`. « Met en avant » vient des lignes « Mécanique » et « Choisir ». « Compromis » vient de la ligne « Éviter » et du « Signal d'échec ». Les alternatives viennent des lignes voisines de la table de sélection, pour le même objectif ou la même audience.
 4. Citer pour chaque « pourquoi ici » la variable de contexte du fichier (`contexte.*`) et son statut. Une variable `supposee` se dit supposée. Une variable absente donne « non justifié par le contexte : <variable> manque », jamais une raison inventée.
-5. Finir par une seule question ouverte, par exemple « Lequel de ces compromis te gêne devant ce décideur ? ». Ne rien réécrire.
+5. Laisser le fichier de storyline tel quel : `explain` lit, il n'écrit pas. Le fichier appartient à son auteur, qui n'est pas toujours le consultant. Si des cellules « Met en avant » ou « Alternative et compromis » sont vides, proposer en une ligne de les remplir, avec la marque `[rédigé par le skill]`, et attendre l'accord.
+6. Terminer la réponse par une seule question ouverte, par exemple « Lequel de ces compromis te gêne devant ce décideur ? ». Elle est la dernière phrase : ni offre, ni seconde question après elle.
 
 Argument facultatif : `explain <étape | cadre>` limite l'explication à une étape ou à un cadre.
 
 Si une étape n'est pas encore tranchée dans le fichier, la règle de moment s'applique : pour cette étape, présenter les options au gabarit d'`angles.md`, sans compromis comparés.
 
-`explain` n'écrit dans le fichier de storyline que la colonne manquante de `# Cadres mobilisés` quand elle est vide, avec la marque `[rédigé par le skill]`.
 
 ## 3. « Pourquoi ? » pendant `create`
 
@@ -56,4 +56,4 @@ Compromis accepté : <ce que le cadre retenu sacrifie pour ce décideur>
 Signal d'échec à surveiller : <ligne « Signal d'échec » de cadres.md>
 ```
 
-Une à deux alternatives, pas plus. Ne jamais attribuer une alternative à un cabinet nommé (règles de `cadres.md`).
+Deux alternatives au plus par cadre, au total : une variante d'ordre (direct ou indirect) compte comme une alternative. Les autres pistes restent hors de la réponse. Ne jamais attribuer une alternative à un cabinet nommé (règles de `cadres.md`).
