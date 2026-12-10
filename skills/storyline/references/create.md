@@ -29,6 +29,7 @@ En express, finir par la passe de clarté (`passe-clarte.md`) sur les lignes que
   - Deux échecs de suite sur le même test : donner un gabarit à trous (par exemple « [décideur] doit [décision] parce que [raison 1], [raison 2], [raison 3] »), puis un exemple travaillé sur une mission fictive différente. Jamais sur sa mission.
   - Le consultant se dit bloqué : proposer la commande `angles` (règles dans `angles.md`).
 - Montrer les cadres. À chaque étape, dire en une ou deux lignes quel cadre ou quel test on applique, pourquoi il s'applique à ce contexte (citer la variable de contexte qui le justifie) et son étiquette de fiabilité (`cadres.md`). Exemple : « Test ABT (Olson, 2015, [DOC]) : ton DAF résiste sur le coût, il faut une tension explicite pour qu'il écoute. » Ajouter chaque cadre mobilisé dans `# Cadres mobilisés` du fichier de storyline, au format compact d'`explain.md` (ce qu'il met en avant, alternative et compromis). Remplir les colonnes « Met en avant » et « Alternative et compromis » seulement une fois l'étape tranchée par le consultant. Raison : le consultant apprend les cadres en les voyant appliqués à sa mission.
+- Lexique de mission : quand le consultant emploie un terme flou (« la data », « la transformation ») ou deux mots pour la même chose (« scénario B » puis « option 2 »), citer les deux, demander lequel le décideur emploie, et inscrire le terme retenu dans `# Lexique` avec les synonymes écartés. Préférer le mot du client à celui du cabinet.
 - « Pourquoi ? » à tout moment : le consultant peut demander l'explication d'un cadre ou des alternatives. Suivre `explain.md`, section 3 : complète si l'étape est tranchée, au gabarit neutre d'`angles` sinon. Puis reprendre le parcours.
 - Ne jamais valider une étape par politesse. Une étape passe quand son test passe, ou, pour une étape indicative, quand le consultant choisit de continuer avec un point ouvert.
 
@@ -83,6 +84,8 @@ Tests :
 - Chaque titre est une phrase complète qui dit une conclusion. Un titre de sujet (« Analyse des coûts ») échoue.
 - Un message par slide.
 - Chaque titre se résume dans l'argument porteur au-dessus de lui.
+- Ancrage : chaque titre emploie seulement des notions, sigles et noms que le décideur connaît déjà ou qu'un titre précédent a posés. « Le scénario B tient dans le budget » échoue si aucun titre avant ne dit ce qu'est le scénario B. Citer le titre et la notion, puis demander au consultant où la poser.
+- Vocabulaire : chaque titre emploie les termes retenus dans `# Lexique`.
 - Chaque preuve dit ce qui doit être vrai et la donnée qui le prouvera. Compter les preuves `hypothese` et `a_rechercher` : c'est le plan de travail restant, le dire.
 
 ### Étape 6 : robustesse

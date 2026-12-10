@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-ghost-deck-anchoring
+expected_outcome: |
+  Au ghost deck, le skill repère un titre qui s'appuie sur une notion non posée et deux mots pour le même objet, cite les titres, demande au consultant où poser la notion et quel terme retenir, sans réécrire les titres.

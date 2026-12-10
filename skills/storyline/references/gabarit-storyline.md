@@ -74,6 +74,11 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 ### [x1] Hypothèses du chiffrage
 > soutient : A1.1
 
+# Lexique
+
+- **Scénario B** : refonte par lots, sur l'outil actuel (source : CR kick-off). _Éviter_ : option 2, scénario lot par lot.
+- **Coût de run** : coût annuel d'exploitation du SI commercial. _Éviter_ : TCO, coût récurrent.
+
 # Cadres mobilisés
 
 | Étape | Cadre ou test | Pourquoi ici | Met en avant | Alternative et compromis | Fiabilité |
@@ -99,4 +104,5 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 | Argument porteur | `## [An] Texte` | un pilier de la pyramide, 3 à 5 en pratique |
 | Slide | `### [An.m] Titre d'action` | une phrase complète qui dit la conclusion de la slide |
 | Preuve | `- [An.m.x] Texte {preuve : statut}` | ce qui doit être vrai, et la donnée qui le prouve |
+| Lexique | `- **Terme** : définition (source). _Éviter_ : synonymes` | termes du client retenus pour toute la storyline |
 | Zones sans pilier | `## Ouverture`, `## Conclusion`, `## Annexes` | introduction (SCQA), décision demandée, matériel d'appui |

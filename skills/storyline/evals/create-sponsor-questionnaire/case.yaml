@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-sponsor-questionnaire
+expected_outcome: |
+  La croyance actuelle et la résistance du décideur sont inconnues : le skill propose un questionnaire sponsor et interroge d'abord le consultant sur l'envoi (destinataire, retour attendu), sans envoyer quoi que ce soit.

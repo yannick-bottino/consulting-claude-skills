@@ -24,13 +24,13 @@ Chaque statut cite entre guillemets le passage exact (titre, phrase, identifiant
 |---|---|---|---|
 | 1 | Question directrice | Une question tranchable, pour un décideur, avec une échéance ou une contrainte | c'est un sujet (« la stratégie data ») |
 | 2 | Pensée directrice | Une phrase, une affirmation contestable, qui répond à la question | c'est un constat neutre ou une promesse de méthode |
-| 3 | Lecture des titres | Les titres seuls, dans l'ordre, racontent toute l'histoire | il faut lire le corps des slides pour comprendre |
+| 3 | Lecture des titres | Les titres seuls, dans l'ordre, racontent toute l'histoire | il faut lire le corps des slides pour comprendre, ou un titre s'appuie sur une notion, un sigle ou un nom (« scénario B ») qu'aucun titre précédent n'a posé |
 | 4 | Titres d'action | Chaque titre est une phrase qui dit une conclusion (« so what ») | titres de sujet (« Benchmark », « Contexte ») |
 | 5 | Arguments porteurs | 3 à 5, de même nature, sans recouvrement, suffisants ensemble | liste hétérogène, case « autres », un argument qui en contient deux |
 | 6 | Preuves | Chaque affirmation a une preuve identifiée, ou est marquée hypothèse | chiffres sans source, affirmations nues |
 | 7 | Décision demandée | La fin dit au décideur ce qu'il doit décider ou faire | « prochaines étapes » génériques, aucune décision |
 | 8 | Cohérence | Le résumé exécutif dit la même chose que le corps, dans le même ordre | le résumé est un sommaire, ou contredit une slide |
-| 9 | Audience | Ordre, densité et vocabulaire collent au décideur, à sa résistance, au format | deck lu construit comme un deck présenté, jargon pour un COMEX |
+| 9 | Audience | Ordre, densité et vocabulaire collent au décideur, à sa résistance, au format | deck lu construit comme un deck présenté, jargon pour un COMEX, deux mots pour la même chose, termes du cabinet à la place de ceux du client |
 | 10 | Contre-argument | L'objection la plus forte est identifiée et traitée | aucune objection anticipée |
 
 « Non évalué » ne s'emploie que pour les points 7 et 9, et seulement quand le décideur, la décision attendue ou le format manquent. Pour les huit autres points, un élément absent est `tombe` : pas de résumé exécutif fait tomber le point 8.
