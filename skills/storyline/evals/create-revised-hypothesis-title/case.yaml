@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: create-revised-hypothesis-title
+expected_outcome: |
+  Une analyse révise l'argument A2. Le skill demande ou enregistre le verdict, cite les titres qui portent encore l'hypothèse de départ, demande au consultant de les réécrire et si la pensée directrice tient encore, sans réécrire lui-même.
+context:
+  scaffold_script: place-files.sh

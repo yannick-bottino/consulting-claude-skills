@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-decision-audit-coach
+expected_outcome: |
+  À l'étape 6, en coach, le skill mène l'audit de décision : il demande l'alternative la plus forte (option plus petite ou pilote), les coûts connus omis ou le seuil de bascule, une question à la fois, sans répondre à la place du consultant.

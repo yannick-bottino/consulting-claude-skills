@@ -5,7 +5,7 @@ Lue à l'étape 7 de `create`, en fin de `create express` et à l'étape 5 de `r
 ## Ce qui passe, ce qui ne passe pas
 
 - Passe : la question directrice, la pensée directrice, l'ouverture, les arguments porteurs, les titres d'action, le texte des preuves.
-- Ne passe pas : l'en-tête YAML, les identifiants, les statuts de preuve, les sections `# Cadres mobilisés` et `# Historique`.
+- Ne passe pas : l'en-tête YAML, les identifiants, les statuts de preuve, le drapeau `eliminatoire`, les verdicts, les sections `# Cadres mobilisés` et `# Historique`.
 
 ## Quel outil
 

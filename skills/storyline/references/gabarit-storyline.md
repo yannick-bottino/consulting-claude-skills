@@ -7,7 +7,8 @@ Format du fichier `storyline-<livrable>.md`. Le skill crée ce fichier à l'éta
 - Un fichier par livrable. Nom : `storyline-<livrable>.md`, livrable en minuscules sans accent (`storyline-copil-2.md`, `storyline-reco-finale.md`).
 - Identifiants stables entre crochets. On ne renumérote jamais : un élément supprimé laisse un trou.
 - `[rédigé par le skill]` en fin de ligne sur tout texte que le skill a écrit. Le consultant retire la marque quand il reprend le texte à son compte. `export` conserve la marque.
-- Une preuve porte un statut : `acquise` (donnée en main, source citée), `a_rechercher` (on sait quoi chercher), `hypothese` (affirmation à tester, rien en main).
+- Une preuve porte un statut : `acquise` (donnée en main, source citée), `a_rechercher` (on sait quoi chercher), `hypothese` (affirmation à tester, rien en main). Elle peut porter en plus le drapeau `eliminatoire` : si elle tombe, son argument porteur tombe avec elle.
+- Un argument porteur reçoit un verdict quand ses preuves arrivent : `confirme`, `revise` (vrai avec une autre taille, un autre périmètre ou un autre délai) ou `refute`, avec une note d'une ligne et sa source. Pas de verdict tant qu'aucune preuve n'est en main.
 - Les chiffres ne s'écrivent qu'avec leur source. Sinon `[SOURCE REQUISE : ...]`.
 
 ## Forme
@@ -44,7 +45,7 @@ Quel scénario de refonte Velora doit-elle engager d'ici mars, à budget constan
 
 # Réponse
 
-Engager le scénario B : il tient dans le budget et livre 80 % des gains en douze mois. [SOURCE REQUISE : chiffrage des gains, modèle v2]
+Engager le scénario B : il tient dans le budget et livre 80 % des gains en douze mois (source : modèle v2, onglet Gains).
 
 ## Ouverture
 
@@ -62,12 +63,17 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 ## [A2] Le scénario B livre l'essentiel des gains en douze mois
 > court : Gains
 
+> verdict : confirme, 80 % des gains atteints au mois 12 dans le modèle v2 (source : modèle v2, onglet Gains)
+
 ### [A2.1] ...
+- [A2.1.a] Courbe de gains par lot {preuve : acquise, eliminatoire}
 
 ## Conclusion
 
 ### [c1] Valider aujourd'hui le lancement du scénario B
 > rôles : decision
+
+- [c1.a] Jalon : coût de reprise des données, seuil [SOURCE REQUISE : seuil issu du chiffrage], contrôlé fin du lot 1 ; au-delà, revenir au pilote régional
 
 ## Annexes
 
@@ -90,6 +96,11 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 
 - Contre-argument le plus fort : ... Réponse : ...
 - Pré-mortem : ...
+- Alternative la plus forte : ... Pourquoi la recommandation la bat : ...
+- Coûts et contraintes connus : ... La recommandation tient-elle avec eux : ...
+- Seuil de bascule : la recommandation tient tant que ... [SOURCE REQUISE : ...]
+- Calibrage : titres qui affirment plus que leurs preuves : ...
+- Constats rangés : corps ... ; annexe ... ; écartés ... (raison)
 
 # Historique
 
@@ -103,6 +114,7 @@ Engager le scénario B : il tient dans le budget et livre 80 % des gains en douz
 | Pensée directrice | `# Réponse` | une phrase, une affirmation réfutable |
 | Argument porteur | `## [An] Texte` | un pilier de la pyramide, 3 à 5 en pratique |
 | Slide | `### [An.m] Titre d'action` | une phrase complète qui dit la conclusion de la slide |
-| Preuve | `- [An.m.x] Texte {preuve : statut}` | ce qui doit être vrai, et la donnée qui le prouve |
+| Verdict | `> verdict : confirme \| revise \| refute, note (source)` | sous un argument porteur, une fois ses preuves en main |
+| Preuve | `- [An.m.x] Texte {preuve : statut}` ou `{preuve : statut, eliminatoire}` | ce qui doit être vrai, et la donnée qui le prouve |
 | Lexique | `- **Terme** : définition (source). _Éviter_ : synonymes` | termes du client retenus pour toute la storyline |
 | Zones sans pilier | `## Ouverture`, `## Conclusion`, `## Annexes` | introduction (SCQA), décision demandée, matériel d'appui |

@@ -21,5 +21,5 @@ Lu à l'étape 3 de `create` et par `angles`. Ces patterns sont une synthèse de
 ## Moment de la mission
 
 - Début : la pensée directrice est une hypothèse, la storyline sert à orienter le travail.
-- Milieu : la storyline dit ce qui est confirmé et infirmé. Si une preuve contredit la pensée directrice, la reformuler.
-- Fin : la storyline est une recommandation, chaque argument porteur a ses preuves `acquise`.
+- Milieu : la storyline dit ce qui est confirmé et infirmé. Chaque argument dont les preuves sont en main porte un verdict (`create.md`, section 5). Si une preuve contredit la pensée directrice, la reformuler.
+- Fin : la storyline est une recommandation, chaque argument porteur a ses preuves `acquise` et un verdict. Si la décision engage des ressources, l'audit de décision est fait et ses jalons sont dans la conclusion.

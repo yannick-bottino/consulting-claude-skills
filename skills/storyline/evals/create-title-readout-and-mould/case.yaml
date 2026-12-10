@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-title-readout-and-mould
+expected_outcome: |
+  Au ghost deck, le skill repère un titre qui relit les chiffres sans implication, le même moule « X, donc Y » répété et un mot de comptage faux. Il cite les titres et pose des questions, sans réécrire.
