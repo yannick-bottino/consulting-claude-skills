@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-framing-success-criteria
+expected_outcome: |
+  Après une question directrice valide, le skill demande le cadrage (critères de succès, hors-périmètre, précision attendue), une question à la fois, sans les remplir à la place du consultant.

@@ -208,6 +208,36 @@ Synthèse de conception, sans source unique. Forcer le choix d'un archétype ava
 - Éviter : équipe sans sécurité psychologique (les réponses seront polies).
 - Signal d'échec : objections cosmétiques ; aucune modification de la storyline après le pré-mortem.
 
+### Définition du problème
+- [DOC] Conn & McLean (ex-McKinsey), *Bulletproof Problem Solving*, Wiley, 2019 : la première étape pose le problème avec le décideur, ses critères de succès, l'échéance, la précision attendue et ce qui est hors périmètre (champs rapportés par des synthèses, libellés exacts de la fiche non relus).
+- Mécanique : à l'étape 1, sous la question directrice, écrire `criteres_succes`, `hors_perimetre` et `precision_attendue`. À l'étape 7, vérifier que la réponse les respecte.
+- Choisir : toute storyline qui demande une décision ; toujours pour un livrable long.
+- Éviter : en faire un formulaire. Un critère par ligne, dans les mots du décideur.
+- Signal d'échec : critère de succès qui reformule la question ; hors-périmètre vide alors que le brief exclut une option ; preuves bien plus fines ou bien plus grossières que la précision demandée.
+
+### Arbre d'hypothèses et élagage
+- [SECONDAIRE] Conn & McLean décrivent la désagrégation du problème en arbre, puis l'élagage des branches selon leur importance et la capacité à les faire bouger (rapporté par des synthèses). La notation à trois niveaux et la slide « Ce que nous n'avons pas creusé » sont des conventions de ce skill.
+- Mécanique : chaque argument porteur se décompose en sous-hypothèses vérifiables, notées importance (haute, moyenne, faible) et influence du décideur (haute, moyenne, faible). Une sous-hypothèse faible sur l'un des deux axes est écartée avec sa raison, et rejoint l'annexe.
+- Nuance : l'axe influence vise les leviers d'action. Un fait externe que le décideur ne peut pas changer (une réglementation, un marché) reste une preuve légitime s'il soutient la pensée directrice. On l'écarte seulement s'il pèse peu, pas parce qu'il échappe au décideur.
+- Choisir : livrable long, diagnostic, question large avec plusieurs inconnues.
+- Éviter : livrable court, où l'élagage se fait déjà à l'étape 4.
+- Signal d'échec : toutes les sous-hypothèses gardées ; branche écartée sans raison ; branche importante écartée en silence parce qu'elle dérange.
+
+### Audit de décision
+- [PRATIQUE COURANTE] Combinaison de conception propre à ce skill : alternative la plus forte, analyse de sensibilité réduite à un seuil, calibrage des affirmations, jalons de décision. Aucune source primaire ne les réunit sous ce nom. Ne pas le présenter comme la méthode d'un cabinet.
+- Mécanique : attaquer la recommandation, pas la storyline. Quatre questions : quelle option plus petite, progressive ou pilote un sceptique proposerait-il ; quels coûts et contraintes déjà connus manquent au chiffre clé ; à partir de quelle valeur de l'hypothèse la plus sensible la recommandation cesse d'être juste ; quel titre affirme plus que ses preuves. Puis traduire le seuil en jalons : métrique, seuil, date de contrôle, action si le seuil est franchi.
+- Choisir : toute storyline qui demande une décision engageant des ressources.
+- Éviter : note d'information sans décision ; storyline de début de mission dont la pensée directrice reste une hypothèse non chiffrée (garder le contre-argument et le pré-mortem).
+- Signal d'échec : alternative de paille, que personne ne proposerait ; seuil rond posé sans analyse ; jalons rangés en annexe.
+- Exemple : « Le scénario B reste préférable tant que la reprise des données coûte moins de [SOURCE REQUISE : seuil issu du chiffrage]. Alternative la plus forte : un pilote sur une région » (fictif).
+
+### Verdict des hypothèses
+- [SECONDAIRE] Conn & McLean décrivent une résolution itérative : une réponse d'un jour, révisée à mesure que les analyses arrivent, et les analyses capables d'éliminer une branche menées en premier (rapporté par des synthèses, libellés non relus). Les trois verdicts `confirme`, `revise`, `refute` sont une convention de ce skill.
+- Mécanique : à chaque preuve obtenue, donner un verdict à l'argument porteur qu'elle soutient. Un argument `revise` ou `refute` change de titre ; ses slides aussi. Si le verdict touche la pensée directrice, la réécrire.
+- Choisir : milieu et fin de mission, toute reprise d'une storyline après des analyses.
+- Éviter : début de mission, quand aucune preuve n'est encore en main.
+- Signal d'échec : un titre affirme encore ce que les données ont infirmé ; la pensée directrice n'a pas bougé alors qu'un argument est tombé.
+
 ### Lecture des titres (flux horizontal)
 - [SECONDAIRE] Umbrex et guides de pratique. Zelazny [DOC, ex-McKinsey] : définir le message avant la forme du graphique ; l'appui "le titre porte le message" vient de synthèses.
 - Mécanique : lire les titres d'action seuls, dans l'ordre. Ils doivent raconter l'histoire et conclure. Puis vérifier que chaque corps prouve son titre (flux vertical) et qu'un seul message porte chaque slide.
@@ -219,7 +249,7 @@ Synthèse de conception, sans source unique. Forcer le choix d'un archétype ava
 - [PRATIQUE COURANTE] Mécanique : pour chaque titre ou constat, demander "et alors ?" jusqu'à l'implication pour la décision.
 - Choisir : diagnostic, restitution, tout constat chiffré.
 - Éviter : sur-questionner une évidence de contexte.
-- Signal d'échec : le titre répète la donnée sans en tirer de conséquence.
+- Signal d'échec : le titre répète la donnée sans en tirer de conséquence. Test pratique : retirer les chiffres du titre ; s'il ne reste qu'une lecture du graphique, il n'y a pas de so-what.
 
 ### Elevator test
 - [SECONDAIRE] Attribué à Rasiel (1999), passage et durée non relus : ne pas annoncer "30 secondes" comme règle sourcée.

@@ -18,6 +18,8 @@ Rien trouvé : faire l'export neutre (section 3) et dire en une phrase qu'aucune
    - Un cadre ou un statut absent de la correspondance : ne pas deviner. Le lister et demander la valeur cible au consultant.
    - Des points ouverts encore `ouvert` : les lister. Demander si l'on exporte quand même. Ne pas les cacher.
    - Des preuves `hypothese` : les lister, elles partent avec le statut prévu par la configuration.
+   - Le drapeau `eliminatoire` et les lignes `> verdict` : les transmettre si la configuration leur donne une cible ; sinon les garder dans le fichier de storyline et le dire.
+   - Un argument `revise` ou `refute` dont le titre n'a pas changé : le lister comme un point ouvert, l'export ne le corrige pas.
 3. Écrire seulement les sections que le format cible connaît : `# Lexique`, `# Cadres mobilisés`, `# Robustesse` et `# Historique` restent dans le fichier de storyline. Écrire le fichier de sortie à côté du fichier de storyline. Ne jamais écraser un fichier existant sans le montrer et demander.
 4. Conserver la marque `[rédigé par le skill]` sur chaque ligne qui la porte, sauf si la configuration indique un autre marqueur. Raison : ce que le skill a écrit doit rester visible en aval.
 5. Si la configuration renumérote les identifiants, ajouter en fin de fichier un commentaire HTML avec la table de correspondance (`A1 -> p1`, `A1.1 -> d2`), pour que les commentaires de revue restent traçables.
