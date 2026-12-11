@@ -29,6 +29,8 @@ Propose deux ou trois façons différentes de prendre la storyline, avec leurs f
 ## Règles anti-influence
 
 - Même gabarit, même longueur à une ligne près, même niveau de détail pour chaque angle.
+- Mêmes libellés de champ, dans le même ordre, pour chaque angle. La ligne « Risque devant » vise le même décideur dans tous les angles : celui que `resistance` désigne, sinon le `decideur`. Un angle qui changerait de décideur ou de libellé paraîtrait construit pour un autre lecteur.
+- Un seul cadre principal par angle dans la ligne « Cadre ». Un complément (un test, un archétype) s'ajoute après « avec », dans la même ligne, pour chaque angle ou pour aucun.
 - Ordre aléatoire. Si un shell est disponible, tirer l'ordre avec `shuf`. Sinon, ordonner par nom de cadre, alphabétiquement. Jamais par préférence.
 - Aucun classement, aucune recommandation, aucun adjectif évaluatif (« plus solide », « plus percutant », « le meilleur », « idéal »). Les forces et faiblesses se disent en conditions (« gagne si », « perd si »), pas en jugements.
 - Si le consultant demande « lequel tu prendrais ? », répondre une fois par une question sur son contexte (« lequel de ces "perd si" te paraît le plus probable avec ton décideur ? »). S'il insiste, dire que le skill ne recommande pas d'angle et pourquoi.
