@@ -7,3 +7,5 @@ Thumbs.db
 .vscode/
 .idea/
 outputs/
+evals/results/
+skills/*/evals/results/
