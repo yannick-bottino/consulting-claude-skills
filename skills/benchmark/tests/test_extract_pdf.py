@@ -70,9 +70,20 @@ def test_erreur_d_ecriture_meme_message_memes_fichiers(monkeypatch, pdf):
     erreurs = []
     for coeurs in (1, 2):
         sortie = pdf.parent / f"sortie-{coeurs}"
-        (sortie / "page-006.png").mkdir(parents=True)  # la page 6 ne pourra pas être écrite
+        (sortie / "page-006.png" / "x").mkdir(parents=True)  # la page 6 ne pourra pas être écrite
         with pytest.raises(Exception) as e:
             rendre(monkeypatch, pdf, coeurs)
         erreurs.append((e.type, str(e.value).replace(str(sortie), ""), sorted(f.name for f in sortie.iterdir())))
     assert erreurs[0] == erreurs[1]
     assert erreurs[0][2] == [f"page-{n:03d}.png" for n in range(1, 7)]
+
+
+def test_fichiers_existants_remplaces(monkeypatch, pdf):
+    attendu = rendre(monkeypatch, pdf, 1)
+    ailleurs = pdf.parent / "ailleurs.png"
+    ailleurs.write_bytes(b"intact")
+    (pdf.parent / "sortie-2").mkdir()
+    (pdf.parent / "sortie-2" / "page-003.png").symlink_to(ailleurs)
+    (pdf.parent / "sortie-2" / "page-004.png").write_bytes(b"ancien")
+    assert rendre(monkeypatch, pdf, 2) == attendu
+    assert ailleurs.read_bytes() == b"intact"

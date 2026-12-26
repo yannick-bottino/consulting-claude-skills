@@ -108,6 +108,8 @@ def render_parallel(input_path: str, output_dir: str, pages: list[int], zoom: fl
                     break
                 row = share[i // workers]
                 filepath = os.path.join(output_dir, os.path.basename(row["file"]))
+                if os.path.lexists(filepath):
+                    os.remove(filepath)  # comme MuPDF : un lien symbolique est remplacé, pas suivi
                 shutil.copyfile(row["file"], filepath)
                 rendered.append({**row, "file": filepath})
     except Exception:
