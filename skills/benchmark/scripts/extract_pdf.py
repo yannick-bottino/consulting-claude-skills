@@ -21,11 +21,17 @@ Requires: pip install pymupdf
 import sys
 import os
 import argparse
+import io
+import shutil
+import tempfile
 
 # Windows UTF-8 fix
 if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+# En dessous, démarrer des processus coûte plus que le rendu réparti ne gagne.
+PARALLEL_MIN_PAGES = 12
 
 
 def parse_page_range(page_str: str, total_pages: int) -> list[int]:
@@ -43,6 +49,72 @@ def parse_page_range(page_str: str, total_pages: int) -> list[int]:
             if 0 <= p < total_pages:
                 pages.append(p)
     return sorted(set(pages))
+
+
+def render_page(doc, page_num: int, output_dir: str, mat) -> dict:
+    """Écrit une page en PNG et rend sa ligne de rapport."""
+    page = doc[page_num]
+    pix = page.get_pixmap(matrix=mat)
+    filename = f"page-{page_num + 1:03d}.png"
+    filepath = os.path.join(output_dir, filename)
+    pix.save(filepath)
+    return {
+        "page": page_num + 1,
+        "file": filepath,
+        "width": pix.width,
+        "height": pix.height
+    }
+
+
+def render_share(input_path: str, output_dir: str, pages: list[int], zoom: float) -> list[dict]:
+    """Rend une part des pages dans un processus dédié. S'arrête, et arrête les autres parts, à la
+    première page qui lève une erreur ou fait parler MuPDF : cette page n'est pas rendue."""
+    stop = os.path.join(output_dir, "stop")
+    rendered = []
+    try:
+        import pymupdf
+        messages = io.StringIO()
+        pymupdf.set_messages(stream=messages)
+        with pymupdf.open(input_path) as doc:
+            for page_num in pages:
+                row = render_page(doc, page_num, output_dir, pymupdf.Matrix(zoom, zoom))
+                if messages.getvalue() or os.path.exists(stop):
+                    break
+                rendered.append(row)
+    except Exception:
+        pass  # la page est rejouée par le processus principal, qui lèvera la même erreur
+    if len(rendered) < len(pages):
+        open(stop, "w").close()
+    return rendered
+
+
+def render_parallel(input_path: str, output_dir: str, pages: list[int], zoom: float) -> list[dict]:
+    """Répartit les pages sur les cœurs et rend celles du début rendues sans incident. L'appelant
+    reprend les suivantes une à une : messages et erreurs restent ceux d'un rendu séquentiel."""
+    workers = min(4, os.cpu_count() or 1)
+    if workers < 2 or len(pages) < PARALLEL_MIN_PAGES:
+        return []
+    rendered = []
+    try:
+        from concurrent.futures import ProcessPoolExecutor
+        # Dossier provisoire : les pages rendues après un incident disparaissent avec lui.
+        with tempfile.TemporaryDirectory() as tmp:
+            with ProcessPoolExecutor(workers) as pool:
+                shares = list(pool.map(render_share, [input_path] * workers, [tmp] * workers,
+                                       [pages[i::workers] for i in range(workers)], [zoom] * workers))
+            for i in range(len(pages)):
+                share = shares[i % workers]
+                if i // workers >= len(share):
+                    break
+                row = share[i // workers]
+                filepath = os.path.join(output_dir, os.path.basename(row["file"]))
+                if os.path.lexists(filepath):
+                    os.remove(filepath)  # comme MuPDF : un lien symbolique est remplacé, pas suivi
+                shutil.copyfile(row["file"], filepath)
+                rendered.append({**row, "file": filepath})
+    except Exception:
+        pass  # processus indisponibles ou tués : le rendu séquentiel prend la suite
+    return rendered
 
 
 def extract_pages(input_path: str, output_dir: str, pages: list[int] | None = None, zoom: float = 2.0):
@@ -66,22 +138,12 @@ def extract_pages(input_path: str, output_dir: str, pages: list[int] | None = No
         pages = list(range(total))
 
     mat = fitz.Matrix(zoom, zoom)
-    extracted = []
+    pages = [p for p in pages if p < total]
 
-    for page_num in pages:
-        if page_num >= total:
-            continue
-        page = doc[page_num]
-        pix = page.get_pixmap(matrix=mat)
-        filename = f"page-{page_num + 1:03d}.png"
-        filepath = os.path.join(output_dir, filename)
-        pix.save(filepath)
-        extracted.append({
-            "page": page_num + 1,
-            "file": filepath,
-            "width": pix.width,
-            "height": pix.height
-        })
+    # PDF seulement : chaque processus rouvre le document, et un PPTX serait remis en page à chaque fois.
+    extracted = render_parallel(input_path, output_dir, pages, zoom) if doc.is_pdf else []
+    for page_num in pages[len(extracted):]:
+        extracted.append(render_page(doc, page_num, output_dir, mat))
 
     doc.close()
     return extracted
