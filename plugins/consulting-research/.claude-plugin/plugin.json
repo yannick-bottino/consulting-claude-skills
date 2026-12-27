@@ -1,0 +1,18 @@
+{
+  "name": "consulting-research",
+  "version": "2.0.0",
+  "description": "Sourced competitive benchmarks, multi-source deep research and fact checking.",
+  "author": {
+    "name": "Yannick Bottino"
+  },
+  "homepage": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "repository": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "consulting",
+    "research",
+    "benchmark",
+    "fact-checking",
+    "esg"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "consulting-deck-builder",
+  "version": "2.0.0",
+  "description": "From storyline to deck: storyline coaching before any slide, then deck building, deck audit and text review against AI tells.",
+  "author": {
+    "name": "Yannick Bottino"
+  },
+  "homepage": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "repository": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "consulting",
+    "storyline",
+    "deck",
+    "slides",
+    "de-slop"
+  ]
+}
