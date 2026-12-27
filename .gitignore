@@ -8,4 +8,4 @@ Thumbs.db
 .idea/
 outputs/
 evals/results/
-skills/*/evals/results/
+plugins/*/skills/*/evals/results/

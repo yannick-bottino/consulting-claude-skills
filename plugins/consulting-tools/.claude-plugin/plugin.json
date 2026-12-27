@@ -1,0 +1,17 @@
+{
+  "name": "consulting-tools",
+  "version": "2.0.0",
+  "description": "Deliverable panel review, process interviewing, prompt optimisation, usage diagnostic and skill creation.",
+  "author": {
+    "name": "Yannick Bottino"
+  },
+  "homepage": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "repository": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "consulting",
+    "review",
+    "prompt-engineering",
+    "skills"
+  ]
+}

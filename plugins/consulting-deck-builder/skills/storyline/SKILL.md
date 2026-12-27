@@ -34,7 +34,7 @@ Fait construire au consultant une storyline qui tient, avant toute slide. Le ski
 
 ## Passe de clarté
 
-Avant de rendre une storyline (`create`, étape 7) ou une revue, faire une passe d'écriture avec le skill `clarity`, ou `de-slop` à défaut : `references/passe-clarte.md`. En coach et en revue, elle signale sans réécrire.
+Avant de rendre une storyline (`create`, étape 7) ou une revue, faire une passe d'écriture avec le skill `clarity`, ou `deslop` (mode `text`) à défaut : `references/passe-clarte.md`. En coach et en revue, elle signale sans réécrire.
 
 ## Fichier de travail
 

@@ -1,0 +1,16 @@
+{
+  "name": "consulting-file-naming",
+  "version": "2.0.0",
+  "description": "One file naming convention for deliverables, applied just before delivery. Firm name is configurable.",
+  "author": {
+    "name": "Yannick Bottino"
+  },
+  "homepage": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "repository": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "consulting",
+    "naming",
+    "deliverables"
+  ]
+}

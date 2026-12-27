@@ -238,7 +238,7 @@ git clone https://github.com/yannick-bottino/consulting-claude-skills.git
 **2. Copy to your project's skills folder**
 ```bash
 mkdir -p your-project/.claude/skills/
-cp -r consulting-claude-skills/skills/benchmark/ your-project/.claude/skills/benchmark/
+cp -r consulting-claude-skills/plugins/consulting-research/skills/benchmark/ your-project/.claude/skills/benchmark/
 ```
 
 **3. (Optional) Install Crawl4AI for JS rendering**

@@ -10,15 +10,15 @@ Lue à l'étape 7 de `create`, en fin de `create express` et à l'étape 5 de `r
 ## Quel outil
 
 1. Si le skill `clarity` est disponible (son nom dépend de l'installation, par exemple `anthropic-skills:clarity`), l'invoquer avec le texte extrait. Il charge lui-même ses règles pour le français.
-2. Sinon, si `de-slop` est disponible (même plugin que ce skill), l'invoquer en détection seule.
+2. Sinon, si `deslop` est disponible (même plugin que ce skill), l'invoquer en mode `text`, en détection seule.
 3. Sinon, dire en une phrase qu'aucun outil de clarté n'est installé, et passer.
 
 ## Quel mode
 
 | Commande | Mode de l'outil | Qui corrige |
 |---|---|---|
-| `create` (coach) | `review` de `clarity`, ou détection de `de-slop` | le consultant |
-| `review` | `review` de `clarity`, ou détection de `de-slop` | personne : c'est un constat |
+| `create` (coach) | `review` de `clarity`, ou détection de `deslop` | le consultant |
+| `review` | `review` de `clarity`, ou détection de `deslop` | personne : c'est un constat |
 | `create express` | `rewrite` de `clarity`, seulement sur les lignes marquées `[rédigé par le skill]` | le skill |
 
 En coach et en `review`, ne rien réécrire, même si l'outil propose des reformulations. Rendre au plus cinq constats, chacun avec le passage cité et le travers nommé. Le consultant corrige lui-même. En express, les lignes écrites par le consultant ne sont jamais réécrites.

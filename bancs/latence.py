@@ -37,7 +37,6 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
 REFERENCE = "33bf745"  # dernier commit avant l'audit de latence
-EXTRACT = "skills/benchmark/scripts/extract_pdf.py"
 MOTS = ("the Seller agrees to sell and the Purchaser shall pay the aggregate "
         "consideration for the Sale Shares under this Agreement").split()
 
@@ -140,20 +139,28 @@ print(t.build_tree_for_file(source_path=source / "contrat.pdf", md_path=sortie /
 """
 
 
+def scripts(code, skill):
+    """Dossier scripts/ d'un skill, avant (skills/) ou après (plugins/*/skills/) le découpage en plugins."""
+    trouves = [*code.glob(f"skills/{skill}/scripts"), *code.glob(f"plugins/*/skills/{skill}/scripts")]
+    if len(trouves) != 1:
+        sys.exit(f"{skill} : un dossier scripts/ attendu dans {code}, {len(trouves)} trouvé(s)")
+    return trouves[0]
+
+
 def commandes(code, corpus, sortie):
     """Une commande par script, telle que le SKILL.md la lance."""
-    s, py = code / "skills", sys.executable
+    py, extract = sys.executable, scripts(code, "benchmark") / "extract_pdf.py"
     return {
-        "extract_pdf (deck)": [py, code / EXTRACT, corpus / "deck.pdf", sortie],
-        "extract_pdf (3 pages)": [py, code / EXTRACT, corpus / "deck.pdf", sortie, "--pages", "1-3"],
-        "extract_pdf (PDF abîmé)": [py, code / EXTRACT, corpus / "abime.pdf", sortie],
-        "tree_builder (187 pages)": [py, "-c", ARBRE, s / "folder-analyzer-optimizer/scripts", corpus, sortie],
-        "scrape (250 ko, simulé)": [py, "-c", SCRAPE_SIMULE, s / "benchmark/scripts",
+        "extract_pdf (deck)": [py, extract, corpus / "deck.pdf", sortie],
+        "extract_pdf (3 pages)": [py, extract, corpus / "deck.pdf", sortie, "--pages", "1-3"],
+        "extract_pdf (PDF abîmé)": [py, extract, corpus / "abime.pdf", sortie],
+        "tree_builder (187 pages)": [py, "-c", ARBRE, scripts(code, "folder-analyzer-optimizer"), corpus, sortie],
+        "scrape (250 ko, simulé)": [py, "-c", SCRAPE_SIMULE, scripts(code, "benchmark"),
                                     corpus / "page.md", "https://exemple.test"],
-        "validate_benchmark": [py, s / "benchmark/scripts/validate_benchmark.py", "benchmark",
+        "validate_benchmark": [py, scripts(code, "benchmark") / "validate_benchmark.py", "benchmark",
                                corpus / "benchmark.json"],
-        "retrieve (sans moteur)": [py, s / "deep-research/scripts/retrieve.py", "search", "test"],
-        "build_filename": [py, s / "file-naming-standard/scripts/build_filename.py", "--mission", "M",
+        "retrieve (sans moteur)": [py, scripts(code, "deep-research") / "retrieve.py", "search", "test"],
+        "build_filename": [py, scripts(code, "file-naming-standard") / "build_filename.py", "--mission", "M",
                            "--deliverable", "Diagnostic", "--date", "20261226"],
     }
 
@@ -251,7 +258,7 @@ def profiler_capture(code, tmp):
     plan = tmp / "plan.json"
     plan.write_text(json.dumps({"targets": cibles}), encoding="utf-8")
     try:
-        r = subprocess.run([sys.executable, "-c", PROFIL_CAPTURE, str(code / "skills/benchmark/scripts"),
+        r = subprocess.run([sys.executable, "-c", PROFIL_CAPTURE, str(scripts(code, "benchmark")),
                             "--plan", str(plan), "--out", str(tmp / "captures"), "--force"],
                            capture_output=True, text=True)
     finally:
@@ -277,7 +284,7 @@ def main():
         tmp = Path(t)
         corpus, avant = tmp / "corpus", tmp / "avant"
         corpus.mkdir()
-        archive = subprocess.run(["git", "-C", str(RACINE), "archive", args.avant, "skills"],
+        archive = subprocess.run(["git", "-C", str(RACINE), "archive", args.avant],
                                  capture_output=True, check=True).stdout
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             tar.extractall(avant, filter="data")

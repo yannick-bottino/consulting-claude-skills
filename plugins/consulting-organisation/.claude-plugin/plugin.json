@@ -1,0 +1,17 @@
+{
+  "name": "consulting-organisation",
+  "version": "2.0.0",
+  "description": "Meeting summaries, decision tools and clean session handoffs.",
+  "author": {
+    "name": "Yannick Bottino"
+  },
+  "homepage": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "repository": "https://github.com/yannick-bottino/consulting-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "consulting",
+    "meetings",
+    "decisions",
+    "handoff"
+  ]
+}

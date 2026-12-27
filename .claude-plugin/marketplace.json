@@ -8,22 +8,34 @@
   },
   "plugins": [
     {
-      "name": "consulting-skills",
-      "version": "1.7.1",
-      "source": "./",
-      "description": "22 skills for consulting delivery: competitive benchmarks, deep research, project memory, deliverable QA, storylining, deck quality, meeting summaries, prompt engineering.",
-      "homepage": "https://github.com/yannick-bottino/consulting-claude-skills",
-      "license": "MIT",
-      "keywords": [
-        "consulting",
-        "skills",
-        "research",
-        "benchmark",
-        "esg",
-        "deliverables",
-        "memory",
-        "storyline"
-      ]
+      "name": "consulting-project",
+      "source": "./plugins/consulting-project",
+      "description": "Project lifecycle for consulting missions: open or resume a project, keep its 3-layer memory, lint its folder, slim its CLAUDE.md, and turn a document folder into a navigable Markdown knowledge base."
+    },
+    {
+      "name": "consulting-deck-builder",
+      "source": "./plugins/consulting-deck-builder",
+      "description": "From storyline to deck: storyline coaching before any slide, then deck building, deck audit and text review against AI tells."
+    },
+    {
+      "name": "consulting-file-naming",
+      "source": "./plugins/consulting-file-naming",
+      "description": "One file naming convention for deliverables, applied just before delivery. Firm name is configurable."
+    },
+    {
+      "name": "consulting-organisation",
+      "source": "./plugins/consulting-organisation",
+      "description": "Meeting summaries, decision tools and clean session handoffs."
+    },
+    {
+      "name": "consulting-research",
+      "source": "./plugins/consulting-research",
+      "description": "Sourced competitive benchmarks, multi-source deep research and fact checking."
+    },
+    {
+      "name": "consulting-tools",
+      "source": "./plugins/consulting-tools",
+      "description": "Deliverable panel review, process interviewing, prompt optimisation, usage diagnostic and skill creation."
     }
   ]
 }
