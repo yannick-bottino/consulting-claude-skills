@@ -3,16 +3,15 @@ type: check
 layer: 2-company
 status: template
 last-refreshed: YYYY-MM-DD
-source: distilled from your Context/brand doc (voice DNA, modes, language rules) and your 1:1 voice sample. Re-run the adapter to refresh.
+source: to be filled in from your own context
 ---
 
 # Check: voice
 
 > PLACEHOLDER FILE. The structure is real; the values are generic examples.
 > Replace every bracketed value with your own brand voice, then delete this note.
-> The companion adapter skill can generate this from your brand doc and a sample of real messages.
 
-Does it sound like [your brand], in the right register for where it lives. Not whether it is true (Company fit) and not how it looks (Visual). Also load the matching `references/contexts/` profile, the per-channel shape lives there. Flag and suggest.
+Does it sound like [your brand], in the right register for where it lives. Not whether it is true (Company fit) and not how it looks (Visual). Also load the matching `references/text/contexts/` profile, the per-channel shape lives there. Flag and suggest.
 
 ## 1. Voice identity
 

@@ -51,8 +51,8 @@ En cas de doute entre Cold et Warm : si l'information doit survivre intacte à t
 
 ```
 <racine projet>/
- ├── CLAUDE.md              ← pilote de session (déposé par project-init)
- ├── claude_tasks/TODO.md   ← tâches (project-init)
+ ├── CLAUDE.md              ← pilote de session (déposé par le mode `init` de `project`)
+ ├── claude_tasks/TODO.md   ← tâches (mode `init` de `project`)
  ├── _memory/
  │   ├── CLAUDE.md          ← règles de routage du substrat (cf. claude-md-per-scope.md)
  │   ├── _Index.md          ← index global du dossier mémoire

@@ -6,7 +6,7 @@ last-refreshed: 2026-11-14
 
 # Les 31 marqueurs, leur rang et leur correctif
 
-Grille de l'audit, à passer bloc par bloc dans l'ordre du fichier. Numérotation conservée de la source. Le rang vient de la comparaison de 94 slides IA (la source en annonce 100) contre 100 slides réelles (voir `methode-et-limites.md`). Le premier chiffre est la part de slides IA, le second la part de slides réelles.
+Grille de l'audit, à passer bloc par bloc dans l'ordre du fichier. Numérotation conservée de la source. Le rang vient de la comparaison de 94 slides IA (la source en annonce 100) contre 100 slides réelles (voir `references/deck-audit/methode-et-limites.md`). Le premier chiffre est la part de slides IA, le second la part de slides réelles.
 
 Ce que le rang autorise à dire :
 - **fort** et **moyen** : indice que le deck trahit son outil. Un indice, jamais une preuve.

@@ -2,7 +2,7 @@
 type: check
 layer: 1-universal
 status: active
-source: the fact-checker skill. Embedded here, not referenced.
+source: evidence-based fact verification standard.
 ---
 
 # Check: factual accuracy

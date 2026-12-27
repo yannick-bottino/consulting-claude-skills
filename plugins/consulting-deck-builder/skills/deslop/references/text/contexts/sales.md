@@ -3,12 +3,12 @@ type: reference
 status: template
 tags: [de-slop, context-profile, sales]
 last-refreshed: YYYY-MM-DD
-note: Template. Build the examples by distilling real proposals and post-call follow-ups (good ones, plus 1 to 2 weak ones) with the adapter skill.
+note: Template, to be filled in from your own context. Unfilled, it gives no criteria.
 ---
 
 # Context profile: sales
 
-> PLACEHOLDER PROFILE. Replace the bracketed values with your own, then delete this note.
+> TEMPLATE, not filled in. Unfilled, this profile gives no criteria (see `status: template`). Replace the bracketed values, then delete this note.
 
 ## When this fires
 Outbound and deal content: [your sales artifacts — e.g. proposals and decks, post-discovery follow-up emails, scoping notes that go to a prospect].

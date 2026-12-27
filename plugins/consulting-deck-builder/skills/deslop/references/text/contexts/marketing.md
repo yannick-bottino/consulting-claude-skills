@@ -7,7 +7,7 @@ last-refreshed: YYYY-MM-DD
 
 # Context profile: marketing
 
-> PLACEHOLDER PROFILE. The shape is real; the examples are generic.
+> TEMPLATE, not filled in. Unfilled, this profile gives no criteria (see `status: template`). The shape is real; the examples are generic.
 > Replace the bracketed values with your own, ideally distilled from your real published posts.
 
 ## When this fires

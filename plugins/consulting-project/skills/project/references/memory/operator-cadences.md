@@ -63,7 +63,7 @@ Signaux concrets vérifiés à chaque run hebdo. Tout signal positif -> **propos
 
 | Contexte | Scheduling autonome |
 |---|---|
-| **Cowork** | Oui. `project-init` (via ce skill) propose à l'init de planifier `hebdo` (hebdomadaire) + `dreams` (mensuel) via le mécanisme de routines Cowork. `jalon` reste événementiel, non planifié au calendrier. |
+| **Cowork** | Oui. Le mode `init` (via le mode `memory`) propose à l'init de planifier `hebdo` (hebdomadaire) + `dreams` (mensuel) via le mécanisme de routines Cowork. `jalon` reste événementiel, non planifié au calendrier. |
 | **Claude Code (local)** | Hors scope pour l'instant. Les routines restent disponibles en on-demand (manuel). Le scheduling local sera câblé ultérieurement (app desktop). Raison : un cron cloud n'a pas accès au dossier local. |
 
 Principe HITL : démarrer en manuel quelques cycles pour valider la valeur, puis basculer en planifié seulement après accord humain. Aucune routine activée sans cette validation.

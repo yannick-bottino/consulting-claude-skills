@@ -1,14 +1,4 @@
----
-name: instructions-audit
-description: >
-  Use when a project CLAUDE.md exceeds 100 lines, contains bloated or misplaced
-  sections, or has governance issues. Trigger phrases: "audit CLAUDE.md",
-  "mon CLAUDE.md est trop long", "refactor CLAUDE.md", "nettoie le CLAUDE.md",
-  "gouvernance contexte projet", "lean CLAUDE.md", "CLAUDE.md est obèse".
-  Applies to project CLAUDE.md files only — NOT to ~/.claude/CLAUDE.md global.
----
-
-# instructions-audit
+# Mode `claude-md` : audit et refactor du CLAUDE.md projet
 
 ## Objectif
 
@@ -19,7 +9,7 @@ Deux phases séquentielles. Phase 2 ne démarre qu'après validation de Phase 1.
 
 ## Phase 1 — Audit (toujours exécutée)
 
-Utiliser le prompt complet dans `references/audit-prompt.md`.
+Utiliser le prompt complet dans `references/claude-md/audit-prompt.md`.
 
 Injecter le contenu du CLAUDE.md cible dans le placeholder
 `[CONTENU DU CLAUDE.MD PROJET — injecté automatiquement par le skill]`.
@@ -41,7 +31,7 @@ disponibles, puis attendre la validation.
 
 ## Phase 2 — Refactor (après validation Phase 1)
 
-Utiliser le prompt complet dans `references/refactor-prompt.md`.
+Utiliser le prompt complet dans `references/claude-md/refactor-prompt.md`.
 
 Injecter : (1) contenu CLAUDE.md original, (2) rapport de Phase 1.
 
@@ -67,4 +57,4 @@ avant de livrer. Ne pas rationaliser un dépassement même de quelques lignes.
 
 ## Intégrations
 
-Peut être invoqué directement par `/project-lint` lorsque CLAUDE.md dépasse la cible de lignes.
+Peut être chargé directement par le mode `lint` (`references/lint/procedure.md`) lorsque CLAUDE.md dépasse la cible de lignes.

@@ -1,44 +1,28 @@
----
-name: project-memory
-description: >
-  Moteur de mémoire structurée à 3 couches (Cold / Warm / Hot) pour une mission de conseil.
-  À utiliser dès qu'un agent ou un skill doit lire ou persister de la mémoire projet
-  avant de modifier un livrable. Se déclenche pour : initialiser le substrat de mémoire d'un
-  projet (init_memory, appelé par project-init), lire les décisions actives AVANT de
-  réécrire un livrable, acter une décision structurante (cadrage, méthodo, hypothèse,
-  arbitrage client), écrire une synthèse de jalon, logguer un run IA, ou lancer une passe de
-  maintenance ("lint", "health-check de la mémoire", "operator run", "heartbeat", "dreams",
-  "vérifie la mémoire du projet", "synthèse de jalon"). Lire les décisions actives EN PREMIER
-  avant d'écraser toute saisie humaine. Utilise ce skill chaque fois que la mémoire d'un projet
-  doit être lue, écrite ou maintenue, même si l'utilisateur ne nomme pas explicitement
-  le "substrat" ou la "mémoire".
----
-
-# project-memory
+# Mode `memory` : substrat de mémoire à 3 couches
 
 Substrat de mémoire structurée par mission, à 3 couches (Cold / Warm / Hot). Colonne vertébrale d'une mission de conseil : garantit que les décisions humaines (golden data) ne sont jamais écrasées par une régénération IA, mutualise la mémoire entre tous les agents/skills d'une mission, et rend la pensée auditable.
 
-Ce skill est **LLM-driven** : tu exécutes chaque opération toi-même via Read / Write / Edit sur des fichiers `.md`. Il n'y a pas de moteur Python. La fiabilité du substrat dépend entièrement de ta discipline à suivre les gestes ci-dessous dans l'ordre.
+Ce mode est **LLM-driven** : tu exécutes chaque opération toi-même via Read / Write / Edit sur des fichiers `.md`. Il n'y a pas de moteur Python. La fiabilité du substrat dépend entièrement de ta discipline à suivre les gestes ci-dessous dans l'ordre.
 
-Ce skill est le **moteur** ; il est en général invoqué par `project-init` (à l'init) ou par un agent métier (en cours de mission). Le point d'entrée du cycle de vie d'un projet est `project-init`, pas ce skill.
+Ce mode est le **moteur** ; il est en général chargé par le mode `init` (à l'init) ou par un agent métier (en cours de mission). Le point d'entrée du cycle de vie d'un projet est le mode `init`, pas ce mode.
 
 ## Règles dures (jamais d'exception)
 
 1. **Immuabilité Cold.** Ne jamais éditer le **corps** d'une décision au statut `Active`. Le seul Edit in-place autorisé sur un fichier `Décisions/` est le flip de statut dans le frontmatter (Active -> Révisée ou Abrogée, avec mise à jour de `Révisé par`), exécuté exclusivement par `revise_decision` ou `abrogate_decision`. Tout autre Edit d'une décision Active est une corruption du substrat.
 2. **Index après chaque écriture.** Après TOUTE écriture dans `Décisions/`, `Synthèses/` ou `Logs/`, régénérer immédiatement l'`_Index.md` du dossier touché, puis le `_memory/_Index.md` racine. C'est une étape à part entière, jamais omise.
-3. **Frontmatter conforme avant Write.** Vérifier le frontmatter contre `references/frontmatter-standards.md` avant chaque Write. Champ obligatoire manquant ou valeur énumérée invalide : corriger d'abord, ne pas persister un fichier non conforme.
+3. **Frontmatter conforme avant Write.** Vérifier le frontmatter contre `references/memory/frontmatter-standards.md` avant chaque Write. Champ obligatoire manquant ou valeur énumérée invalide : corriger d'abord, ne pas persister un fichier non conforme.
 4. **Append-only Hot.** Un log = un nouveau fichier. Jamais d'Edit d'un log existant.
 
-## Référentiels (lire au besoin, progressive disclosure)
+## Référentiels (lire au besoin, progressive disclosure, chemins depuis la racine du skill)
 
-- `references/memory-structure.md` : doctrine des 3 couches, règle de routage, structure de dossier.
-- `references/frontmatter-standards.md` : les 4 frontmatters + règle de validation avant écriture.
-- `references/templates/` : canevas de contenu (decision, synthesis, log, index).
-- `references/claude-md-per-scope.md` : template du `CLAUDE.md` déposé dans chaque `_memory/`.
-- `references/config.example.md` : domaines de décision, jalons, schéma `context.md`, politique de purge, locale. **À lire pour toute opération qui touche un `Domaine` ou un `Jalon`.**
-- `references/operator-cadences.md` : détail des routines `lint_memory` / `operator_run` et du modèle à 3 cadences. **À lire avant d'exécuter ou de programmer une routine.**
+- `references/memory/memory-structure.md` : doctrine des 3 couches, règle de routage, structure de dossier.
+- `references/memory/frontmatter-standards.md` : les 4 frontmatters + règle de validation avant écriture.
+- `references/memory/templates/` : canevas de contenu (decision, synthesis, log, index).
+- `references/memory/claude-md-per-scope.md` : template du `CLAUDE.md` déposé dans chaque `_memory/`.
+- `references/memory/config.example.md` : domaines de décision, jalons, schéma `context.md`, politique de purge, locale. **À lire pour toute opération qui touche un `Domaine` ou un `Jalon`.**
+- `references/memory/operator-cadences.md` : détail des routines `lint_memory` / `operator_run` et du modèle à 3 cadences. **À lire avant d'exécuter ou de programmer une routine.**
 
-Le SKILL.md reste générique : les valeurs métier (domaines, jalons) vivent dans `config.example.md`.
+Cette procédure reste générique : les valeurs métier (domaines, jalons) vivent dans `config.example.md`.
 
 ## Opérations
 
@@ -48,11 +32,11 @@ Chaque opération est une séquence de gestes ordonnés. Exécuter dans l'ordre,
 Crée la structure complète. Idempotent : si `_memory/` existe déjà, ne rien casser (compléter ce qui manque seulement).
 1. Déterminer la racine : la racine du dossier projet courant (`<racine projet>/_memory/`).
 2. Créer `_memory/` et les 3 sous-dossiers `Décisions/`, `Synthèses/`, `Logs/`.
-3. Lire `references/config.example.md` pour le schéma `context.md`, les domaines et jalons.
+3. Lire `references/memory/config.example.md` pour le schéma `context.md`, les domaines et jalons.
 4. Écrire `context.md` (frontmatter du schéma de `config.example.md` + corps : description courte). Substituer les `context_meta` fournis. Valider le frontmatter contre le schéma config (tous les champs présents, dates au format `YYYY-MM-DD`) avant Write.
-5. Écrire `_memory/CLAUDE.md` depuis `references/claude-md-per-scope.md`, en substituant id / locale et en **copiant les listes de domaines et jalons** depuis config.example.md (le CLAUDE.md doit être autoportant).
+5. Écrire `_memory/CLAUDE.md` depuis `references/memory/claude-md-per-scope.md`, en substituant id / locale et en **copiant les listes de domaines et jalons** depuis config.example.md (le CLAUDE.md doit être autoportant).
 6. Écrire un `_Index.md` vide (mais frontmatté) dans chacun des 3 sous-dossiers, puis le `_memory/_Index.md` racine (Scope: top).
-7. **Proposer la programmation des routines de maintenance** : si le contexte est Cowork, poser l'`AskUserQuestion` de programmation (cf. `references/operator-cadences.md`, section Scheduling). Si Claude Code local : ne pas proposer de scheduling (les routines restent on-demand). Défaut si pas de réponse : maintenance manuelle, aucune routine programmée.
+7. **Proposer la programmation des routines de maintenance** : si le contexte est Cowork, poser l'`AskUserQuestion` de programmation (cf. `references/memory/operator-cadences.md`, section Scheduling). Si Claude Code local : ne pas proposer de scheduling (les routines restent on-demand). Défaut si pas de réponse : maintenance manuelle, aucune routine programmée.
 
 ### read_context(id)
 1. Read `context.md`. Retourner les métadonnées (frontmatter + corps) à l'agent appelant.
@@ -66,7 +50,7 @@ Crée la structure complète. Idempotent : si `_memory/` existe déjà, ne rien 
 ### create_decision(id, slug, domain, content, options=None, consequences=None)
 1. Lire `config.example.md` : vérifier que `domain` est une valeur autorisée.
 2. Read `Décisions/_Index.md` : si une décision **Active** existe déjà sur le même `slug`, REFUSER et rediriger vers `revise_decision`.
-3. Construire le fichier `YYYY-MM-DD-<slug>.md` depuis `templates/decision-template.md` : frontmatter `Statut: Active`, `Révise: ""`, `Révisé par: ""` ; corps Contexte / Options / Décision retenue / Conséquences (Décision et Conséquences obligatoires).
+3. Construire le fichier `YYYY-MM-DD-<slug>.md` depuis `references/memory/templates/decision-template.md` : frontmatter `Statut: Active`, `Révise: ""`, `Révisé par: ""` ; corps Contexte / Options / Décision retenue / Conséquences (Décision et Conséquences obligatoires).
 4. Valider le frontmatter (règle dure 3). Write le fichier.
 5. **Régénérer `Décisions/_Index.md` puis `_memory/_Index.md`** (règle dure 2).
 6. Logguer l'opération (`log_action`).
@@ -86,13 +70,13 @@ Ne jamais éditer le corps de l'ancienne décision (règle dure 1).
 4. Logguer l'opération avec `reason` (`log_action`).
 
 ### log_action(id, agent, skill, action_meta)
-1. Construire `YYYY-MM-DD-<slug-action>.md` depuis `templates/log-template.md` (frontmatter Log + corps : Action / Inputs lus / Décisions actives consultées / Modifications / Sources / Checks / Sortie).
+1. Construire `YYYY-MM-DD-<slug-action>.md` depuis `references/memory/templates/log-template.md` (frontmatter Log + corps : Action / Inputs lus / Décisions actives consultées / Modifications / Sources / Checks / Sortie).
 2. Valider le frontmatter. Write (nouveau fichier, append-only, règle dure 4).
 3. Régénérer `Logs/_Index.md` puis `_memory/_Index.md`.
 
 ### create_synthesis(id, jalon, content)
 1. Lire `config.example.md` : vérifier que `jalon` est autorisé.
-2. Construire `YYYY-MM-DD-<slug-jalon>.md` depuis `templates/synthesis-template.md`. Valider le frontmatter. Write.
+2. Construire `YYYY-MM-DD-<slug-jalon>.md` depuis `references/memory/templates/synthesis-template.md`. Valider le frontmatter. Write.
 3. Régénérer `Synthèses/_Index.md` puis `_memory/_Index.md`.
 4. Logguer l'opération (`log_action`).
 
@@ -117,7 +101,7 @@ Lecture seule de la couche Hot, pour reconstituer la trace d'un run ou préparer
 
 ### rebuild_indexes(id)
 Utilitaire de récupération : régénère tous les index à partir du contenu réel des dossiers.
-1. Pour chaque sous-dossier, lister les fichiers `.md` (hors `_Index.md`), lire leur frontmatter, reconstruire l'`_Index.md` (cf. `templates/index-template.md`).
+1. Pour chaque sous-dossier, lister les fichiers `.md` (hors `_Index.md`), lire leur frontmatter, reconstruire l'`_Index.md` (cf. `references/memory/templates/index-template.md`).
 2. Reconstruire le `_memory/_Index.md` racine (Scope: top) en agrégeant les trois.
 
 ### lint_memory(id, mode=quick)
@@ -125,7 +109,7 @@ Health-check du substrat. **Corrige automatiquement la dérive d'index (détermi
 
 Mode `quick` (défaut, ~30 s) :
 1. **Dérive d'index** : pour chaque sous-dossier (`Décisions/`, `Synthèses/`, `Logs/`), comparer le compteur déclaré dans `_Index.md` au nombre réel de `.md` (hors `_Index.md`), et la liste indexée aux fichiers présents. Idem pour le `_memory/_Index.md` racine vs la somme des trois. **Écart -> corriger via `rebuild_indexes`** (c'est la seule auto-correction autorisée).
-2. **Conformité frontmatter** : valider chaque fichier contre `references/frontmatter-standards.md` (champ obligatoire manquant, valeur énumérée invalide, date non `YYYY-MM-DD`). Non conforme -> signaler (ne pas réécrire le corps).
+2. **Conformité frontmatter** : valider chaque fichier contre `references/memory/frontmatter-standards.md` (champ obligatoire manquant, valeur énumérée invalide, date non `YYYY-MM-DD`). Non conforme -> signaler (ne pas réécrire le corps).
 3. **Intégrité Cold** : pour chaque décision, vérifier la cohérence des liens de statut (`Révise` pointe vers un fichier existant ; une `Révisée`/`Abrogée` n'est pas restée `Active` ; `Révisé par` pointe vers une décision `Active`). Incohérence -> signaler.
 4. **Liens cassés** : tout `[[cible]]` dont le fichier n'existe pas -> signaler.
 
@@ -139,7 +123,7 @@ Sortie : un rapport structuré (tableau : check / statut OK-Corrigé-À revoir /
 ### operator_run(id, cadence=hebdo)
 Passe de maintenance autonome sur le `_memory/`. **Une invocation = un run = un rapport = stop.** Pas de question en cours de run, pas de boucle.
 
-Trois cadences (`hebdo`, `dreams`, `jalon`), détaillées dans `references/operator-cadences.md`. **Lire ce référentiel avant d'exécuter.** En résumé :
+Trois cadences (`hebdo`, `dreams`, `jalon`), détaillées dans `references/memory/operator-cadences.md`. **Lire ce référentiel avant d'exécuter.** En résumé :
 - `hebdo` : heartbeat léger (lint full + check conviction + détection de proximité de jalon). Log court de propositions.
 - `dreams` : re-lecture froide profonde, produit une synthèse + propositions. Cadence mensuelle.
 - `jalon` : même passe profonde que `dreams`, déclenchée par l'arrivée à un jalon ; la synthèse porte le jalon correspondant.
@@ -148,11 +132,11 @@ Règle dure transverse : l'operator **propose**, l'humain dispose. Ne JAMAIS cr�
 
 ## Routines de maintenance & programmation (HITL)
 
-`lint_memory` et `operator_run` peuvent tourner à la demande, ou être **programmés**. La programmation passe par une question explicite à l'humain (l'agent appelant, en contexte interactif, porte l'`AskUserQuestion` ; ce skill ne programme jamais rien seul).
+`lint_memory` et `operator_run` peuvent tourner à la demande, ou être **programmés**. La programmation passe par une question explicite à l'humain (l'agent appelant, en contexte interactif, porte l'`AskUserQuestion` ; ce mode ne programme jamais rien seul).
 
 **Quand poser la question** : à la fin de `init_memory` (création d'un nouveau projet) **en contexte Cowork uniquement**, et sur demande explicite ("programme une routine", "planifie un lint").
 
-**Mécanisme et défauts** : voir `references/operator-cadences.md` (section Scheduling). En Cowork, proposer `hebdo` (hebdo) + `dreams` (mensuel) via le mécanisme de routines Cowork ; `jalon` reste événementiel. En Claude Code local, pas de scheduling autonome pour l'instant (routines on-demand).
+**Mécanisme et défauts** : voir `references/memory/operator-cadences.md` (section Scheduling). En Cowork, proposer `hebdo` (hebdo) + `dreams` (mensuel) via le mécanisme de routines Cowork ; `jalon` reste événementiel. En Claude Code local, pas de scheduling autonome pour l'instant (routines on-demand).
 
 **Principe** : les routines produisent des **propositions dans un log**, jamais des actions structurantes silencieuses. Sortie 100 % dans le `_memory/` du projet (logs + cascade d'index), aucune notification externe par défaut. Démarrer en manuel quelques cycles, basculer en planifié seulement après accord humain.
 
@@ -162,6 +146,6 @@ En cas de sous-agents concurrents, sérialiser les écritures (un agent finit so
 
 ## Discipline côté consommateurs
 
-La discipline "lire les décisions Active AVANT toute modification de livrable" est portée par les agents/skills consommateurs, pas par ce skill. Ici, `read_active_decisions` se contente de fournir le contexte ; c'est l'agent appelant qui doit l'invoquer en premier.
+La discipline "lire les décisions Active AVANT toute modification de livrable" est portée par les agents/skills consommateurs, pas par ce mode. Ici, `read_active_decisions` se contente de fournir le contexte ; c'est l'agent appelant qui doit l'invoquer en premier.
 
 Convention de logging : les opérations qui écrivent dans `Décisions/` ou `Synthèses/`, ainsi que `purge_logs`, s'auto-logguent (dernière étape de leur séquence) pour l'auditabilité. Le logging de l'activité métier plus large (paragraphes touchés dans le livrable, sources mobilisées par une section) reste à la charge de l'agent appelant via `log_action`.

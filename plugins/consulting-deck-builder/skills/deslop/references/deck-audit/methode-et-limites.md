@@ -19,7 +19,7 @@ Une seule personne a noté l'ensemble, sans être aveugle au jeu d'origine. Les 
 
 ## Ce que l'audit ne couvre pas
 
-- La qualité de l'argument : il juge la forme et la crédibilité apparente. Pour le fond, renvoyer à `deliverable-panel-review`.
+- La qualité de l'argument : il juge la forme et la crédibilité apparente. Pour le fond, renvoyer à `deliverable-panel-review` (plugin `consulting-tools`).
 - Les slides en mouvement, les animations et les transitions, que la comparaison n'a pas mesurées.
 
 ## Crédits

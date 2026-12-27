@@ -1,21 +1,3 @@
----
-name: de-slop
-description: >
-  Quality gate for AI output before it ships, adapted for consulting deliverables.
-  Flags AI slop, false facts, off-voice writing, structural anti-patterns, and
-  off-strategy claims in a single scorecard table. Detects and suggests only;
-  never edits or rewrites unless explicitly asked ("fix it" / "applique" / "corrige").
-  Use when the user says "de-slop", "de-slop this", "check this before it ships",
-  "is this good to send", "run de-slop", "slop check", "relis ce texte",
-  "ca fait trop IA", "humanise ca", "stop slop", "clean this up", "remove AI tells",
-  "does this sound human", "edit this email", "relecture redactionnelle",
-  "rends ca plus naturel", "c'est trop corporate", "ca sonne genere", or has
-  produced an email, post, deck, reply, proposal, exec summary, or doc and wants
-  it checked first. Also trigger when the user pastes text and says "mieux" or
-  "ameliore". Even without an explicit trigger, apply this skill when Claude
-  produces prose destined for a client or external publication.
-allowed-tools: Read, Grep, Glob, Bash, Task
----
 
 # De-Slop
 
@@ -64,7 +46,7 @@ The output to check (in the chat, or a file or folder path). If it was pasted wi
 3. Grade the fired checks in bundles of three, at most three subagents running at once, each on Sonnet (Step C). The orchestrator does not grade.
 4. Collect the results and set the verdict (Step D).
 5. Render the verdict title + scorecard table, in the locked format (Step E). Do not rewrite the output.
-6. Append the run to `Intelligence/de-slop-log.md` (Step F).
+6. If the project keeps a memory journal, add an entry for the run (Step F). Otherwise write nothing.
 7. If the user asks, apply mechanical fixes only (Step G).
 
 ## Step A. Classify
@@ -72,7 +54,7 @@ The output to check (in the chat, or a file or folder path). If it was pasted wi
 - Modality: copy, visual, or both. Copy is any words meant to be read. Visual is any designed surface (thumbnail, slide, deck, image, the look of a page).
 - Audience: external, internal, or personal.
 - Language: FR, EN, or mixed. Determines whether FR-specific checks fire.
-- Context profile: pick the one file in `references/contexts/` that matches the output (consulting, marketing, support, sales, and more over time). If none matches, note it and skip the profile.
+- Context profile: pick the one file in `references/text/contexts/` that matches the output (consulting, marketing, support, sales, and more over time). If none matches, note it and skip the profile. A profile whose front matter says `status: template` is not filled in and gives no criteria: treat it as no profile and note it.
 
 ## Step B. Which checks fire
 
@@ -82,22 +64,24 @@ Universal Slop Check (no company setup, runs on any copy):
 
 | Check | Fires when | File |
 |---|---|---|
-| AI writing tells | copy present | `references/checks/ai-writing.md` |
-| AI writing tells (FR) | copy present AND language is FR or mixed | `references/checks/ai-writing-fr.md` (loaded alongside `ai-writing.md`) |
-| Structural tells | copy present | `references/checks/structural-tells.md` |
-| Factual accuracy | any factual claim present | `references/checks/factual-accuracy.md` |
-| Consistency | always | `references/checks/consistency.md` |
-| Artifacts | always | `references/checks/artifacts.md` |
-| Readability | copy or doc | `references/checks/readability.md` |
+| AI writing tells | copy present | `references/text/checks/ai-writing.md` |
+| AI writing tells (FR) | copy present AND language is FR or mixed | `references/text/checks/ai-writing-fr.md` (loaded alongside `ai-writing.md`) |
+| Structural tells | copy present | `references/text/checks/structural-tells.md` |
+| Factual accuracy | any factual claim present | `references/text/checks/factual-accuracy.md` |
+| Consistency | always | `references/text/checks/consistency.md` |
+| Artifacts | always | `references/text/checks/artifacts.md` |
+| Readability | copy or doc | `references/text/checks/readability.md` |
 
 Company Slop Check:
 
 | Check | Fires when | File |
 |---|---|---|
-| Voice | copy present | `references/checks/voice.md` plus the matching `contexts/` profile |
-| Visual | visual present | `references/checks/visual.md` |
-| Company fit | always | `references/checks/company-fit.md` |
+| Voice | copy present | `references/text/checks/voice.md` plus the matching `contexts/` profile |
+| Visual | visual present | `references/text/checks/visual.md` |
+| Company fit | always | `references/text/checks/company-fit.md` |
 | Completeness | only if a clear ask is in the context | no file, grade against the ask itself |
+
+Before Step C, read the front matter of each Company Slop Check file that fires (`voice.md`, `visual.md`, `company-fit.md`). If it says `status: template`, the check has no criteria yet: do not grade it, and report its row as "contrôle non configuré" for that axis, with `--` in What's off and Suggestion. Never invent criteria. Such a row does not change the verdict.
 
 ## Step C. Grade the fired checks in bundles of three
 
@@ -109,7 +93,7 @@ When both `ai-writing.md` and `ai-writing-fr.md` fire, they count as a single ch
 
 ```
 You grade exactly these checks, independently, one at a time: <CHECK 1>, <CHECK 2>, <CHECK 3>.
-For each, read ONLY its standard file (and the matching references/contexts/ profile if that check says to), then grade that check alone. Do not blend checks. Do not check anything outside your assigned three.
+For each, read ONLY its standard file (and the matching references/text/contexts/ profile if that check says to), then grade that check alone. Do not blend checks. Do not check anything outside your assigned three.
 
 Standard files:
 - <CHECK 1>: <FILE 1>
@@ -124,7 +108,7 @@ The ask (only if Completeness is one of your checks):
 For each of your three checks, return:
 - check:  <name>
 - status: Aligned, Drift, Misaligned, or Skipped (with a reason)
-- source: the specific governing doc, not a generic tag (e.g. brand.md / voice.md for Voice; organization.md / strategy.md / icp.md for Company fit; the standard name for universal checks; "the ask" for Completeness)
+- source: the specific governing doc, not a generic tag (e.g. `references/text/checks/voice.md` for Voice; `references/text/checks/company-fit.md` for Company fit; the standard name for universal checks; "the ask" for Completeness)
 - findings: for every Drift or Misaligned, a block with:
     Quote:  the exact span from the output, or the located visual element
     Breaks: the rule it breaks, quoted from the standard file
@@ -150,7 +134,7 @@ A per-row status maps the same way: Good to go (Aligned / polish), Might wanna f
 
 ## Step E. Render the verdict and scorecard
 
-Render in the locked format defined in `references/output-format.md`. Read that file and match it exactly. The shape:
+Render in the locked format defined in `references/text/output-format.md`. Read that file and match it exactly. The shape:
 
 1. The big verdict title (`#` heading), one of the three states from Step D.
 2. One short line summarizing the situation (optional on a fully clean run).
@@ -169,7 +153,7 @@ Render in the locked format defined in `references/output-format.md`. Read that 
 
 Rules for the render:
 
-- **Source** names the specific governing doc, not a generic tag (see the mapping in `references/output-format.md`).
+- **Source** names the specific governing doc, not a generic tag (see the mapping in `references/text/output-format.md`).
 - **Suggestion** is tiered: the mechanical checks (AI writing tells, Artifacts, Readability, Structural tells) quote the exact offending span; the judgment checks give generic awareness-level advice. Never a rewrite.
 - Show every fired check as its own row, greens included, with `--` in What's off / Suggestion.
 - No header box, no "improved version," no numbered "suggested changes" list, no apply prompt. The skill never edits or rewrites the output (unless Step G is triggered).
@@ -177,7 +161,7 @@ Rules for the render:
 
 ## Step F. Log the run
 
-Append one entry to `Intelligence/de-slop-log.md`: date, person (from the active profile), what the output was, the verdict, and each finding (check, source, severity). One line of context plus the findings. Do not paste the whole output.
+Only if the project already has a memory journal, add one entry to it: date, person (from the active profile), what the output was, the verdict, and each finding (check, source, severity). One line of context plus the findings. Do not paste the whole output. If the project has no such journal, write nothing and do not create a file or folder.
 
 ## Step G. Apply fixes (optional)
 
@@ -197,7 +181,7 @@ When triggered:
 - Every finding rests on an exact quote and the rule it breaks. No vibes. "Feels off" is not a finding.
 - **The skill detects and suggests. It never edits, rewrites, or applies fixes to the output** unless Step G is explicitly triggered by the user. It produces a scorecard and suggestions; the human (or another skill) owns the edit. This is the core scope guardrail.
 - The scope limit is on *ownership of the fix, not the size of the suggestion.* Flag big, fundamental problems and suggest large changes when warranted. Just never make the change (unless Step G).
-- Render in the locked format in `references/output-format.md`: a big verdict title, then one scorecard table. No improved version, no suggested-changes list, no apply prompt.
+- Render in the locked format in `references/text/output-format.md`: a big verdict title, then one scorecard table. No improved version, no suggested-changes list, no apply prompt.
 - Source always names the specific governing doc, not a generic tag.
 - Never invent findings to look thorough. Good to go is a real, common, correct result.
 - If a check's file will not load, mark that check Skipped with the reason. A silent pass is a lie.
@@ -206,6 +190,6 @@ When triggered:
 
 ## Where the standard comes from
 
-The Company Slop Check files (`voice.md`, `visual.md`, `company-fit.md`, and the `contexts/` profiles) are generated from the company's Context docs by the companion adapter skill. They are static. Re-run the adapter to refresh them. Each carries a `last-refreshed` date. The Universal Slop Check files are universal and do not depend on the company.
+The Company Slop Check files (`voice.md`, `visual.md`, `company-fit.md`, and the `contexts/` profiles) are templates for now (`status: template`), to be filled in from your own context. Until filled, the matching checks report "contrôle non configuré" (see Step B). Each carries a `last-refreshed` date. The Universal Slop Check files are universal and do not depend on the company.
 
 Adapted from de-slop by Hardik Pandya (hvpandya.com) and stop-ai-slop, both MIT License.

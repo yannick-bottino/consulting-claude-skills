@@ -3,12 +3,12 @@ type: reference
 status: template
 tags: [de-slop, context-profile, support]
 last-refreshed: YYYY-MM-DD
-note: Template. Build the examples by distilling 5 to 8 real support replies (good ones, plus 1 to 2 weak ones) with the adapter skill.
+note: Template, to be filled in from your own context. Unfilled, it gives no criteria.
 ---
 
 # Context profile: support
 
-> PLACEHOLDER PROFILE. Replace the bracketed values with your own, then delete this note.
+> TEMPLATE, not filled in. Unfilled, this profile gives no criteria (see `status: template`). Replace the bracketed values, then delete this note.
 
 ## When this fires
 Replies to members and customers: [your support surfaces — e.g. community answers, support and billing emails, churn and failed-payment recovery messages].

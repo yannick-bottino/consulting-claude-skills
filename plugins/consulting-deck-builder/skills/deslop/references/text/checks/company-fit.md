@@ -3,14 +3,13 @@ type: check
 layer: 2-company
 status: template
 last-refreshed: YYYY-MM-DD
-source: distilled from your Context docs (organization, strategy, icp, brand, stakeholders) by the companion adapter skill. Re-run the adapter to refresh.
+source: to be filled in from your own context
 ---
 
 # Check: company fit
 
 > PLACEHOLDER FILE. Everything below is a generic example so you can see the shape.
 > Replace every bracketed value with your own company's facts, then delete this note.
-> The companion adapter skill can generate this for you from your Context docs.
 
 Two questions: is it on-strategy, and is it true to us. Voice is graded separately (Voice check), visuals separately (Visual check), world facts separately (Factual accuracy). Pull exact values from the canon below, do not paraphrase. A wrong number, a retired offer stated as live, or an off-strategy claim in outward copy is a blocker. Flag and suggest the correct version.
 
@@ -46,7 +45,7 @@ Retired belief, do not use: "[a belief you have publicly moved on from]".
 
 ## 4. Who it is for
 
-The full audience definition lives in `references/checks/audience.md`. For fit purposes: [a one-line summary of who you serve]. [Their key traits.] The retired positioning "[old promise]" must not come back. The one hard exclusion: [the single audience you do not serve].
+The full audience definition lives in `references/text/checks/audience.md`. For fit purposes: [a one-line summary of who you serve]. [Their key traits.] The retired positioning "[old promise]" must not come back. The one hard exclusion: [the single audience you do not serve].
 
 ## 5. Never-say list
 

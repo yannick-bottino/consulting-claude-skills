@@ -1,26 +1,16 @@
----
-name: project-lint
-description: >
-  Use when auditing an existing project folder for structural compliance with
-  project-init guidelines (pilote de session + substrat de mémoire 3 couches).
-  Trigger phrases: "vérifie le dossier projet", "le dossier est-il conforme", "audit projet",
-  "check project setup", "lint projet", "est-ce que la structure est correcte", onboarding d'un
-  nouveau membre sur un projet existant, ou après des modifications structurelles du dossier.
----
-
-# project-lint
+# Mode `lint` : conformité du dossier projet
 
 ## Objectif
 
-Vérifier la conformité d'un dossier projet (créé via `project-init`), lister les écarts
+Vérifier la conformité d'un dossier projet (créé via le mode `init`), lister les écarts
 avec niveaux de sévérité, proposer les corrections, les appliquer après confirmation.
 
-Ne pas modifier `/project-init` ni `/project-memory` -- ce skill est leur
+Ne pas modifier les modes `init` ni `memory` -- ce mode est leur
 complément ponctuel d'audit.
 
 > Périmètre : ce lint vérifie la **conformité du setup** (les bons fichiers sont là, bien
 > formés). La **santé interne du substrat** (dérive d'index, intégrité Cold, frontmatters)
-> est du ressort de `lint_memory` (dans `project-memory`). Ce skill **délègue** la
+> est du ressort de `lint_memory` (dans le mode `memory`, `references/memory/procedure.md`). Ce mode **délègue** la
 > partie profonde à `lint_memory` plutôt que de la réimplémenter.
 
 ## Phase 1 — Checks structurels
@@ -49,8 +39,8 @@ Exécuter les vérifications suivantes :
 
 ## Phase 1bis — Santé du substrat (délégation)
 
-Si `_memory/` est présent et structurellement valide, lancer `lint_memory quick` (skill
-`project-memory`) et intégrer son rapport (dérive d'index auto-corrigée, conformité
+Si `_memory/` est présent et structurellement valide, lancer `lint_memory quick` (mode
+`memory`, `references/memory/procedure.md`) et intégrer son rapport (dérive d'index auto-corrigée, conformité
 frontmatter, intégrité Cold, liens cassés) à la sortie de la Phase 2.
 
 ## Phase 2 — Rapport d'écarts
@@ -65,7 +55,7 @@ Produire exactement ce format :
 ⚠️  Écarts détectés :
 
 1. [critique] CLAUDE.md absent
-   → Action : créer le setup via /project-init
+   → Action : créer le setup via /project init
 2. [majeur] MEMORY.md résiduel détecté (ancien setup)
    → Action : migrer son contenu vers _memory/ (Décisions / Synthèses) puis supprimer
 3. [mineur] 3 tâches TODO.md sans @owner
@@ -90,23 +80,23 @@ Niveaux :
 **Cas CLAUDE.md > 200 lignes :**
 Ne pas modifier CLAUDE.md directement. Proposer à la place :
 > "CLAUDE.md fait X lignes (cible : 200). Veux-tu que je lance
-> `/instructions-audit` pour un audit de gouvernance et un refactor ?"
+> `/project claude-md` pour un audit de gouvernance et un refactor ?"
 
-Attendre confirmation. Si oui, lancer `/instructions-audit`.
+Attendre confirmation. Si oui, charger `references/claude-md/procedure.md` (mode `claude-md`).
 
 **Cas MEMORY.md résiduel :**
 Ne jamais supprimer le `MEMORY.md` sans avoir reversé son contenu. Proposer :
 > "MEMORY.md (ancien setup) contient N entrées. Je peux migrer les décisions actées vers
-> `_memory/Décisions/` et les réflexions vers `_memory/Synthèses/` via project-memory,
+> `_memory/Décisions/` et les réflexions vers `_memory/Synthèses/` via le mode `memory`,
 > puis supprimer le fichier. Confirmes ?"
 
 **Cas dérive d'index / substrat :**
-Déléguer à `lint_memory` (qui auto-corrige la dérive d'index de façon déterministe et signale le reste). Ne pas réécrire les fichiers du substrat à la main depuis ce skill.
+Déléguer à `lint_memory` (qui auto-corrige la dérive d'index de façon déterministe et signale le reste). Ne pas réécrire les fichiers du substrat à la main depuis ce mode.
 
 ## Erreurs fréquentes
 
-- **Appliquer des fixes sur CLAUDE.md > 200 lignes directement** : toujours déléguer à `/instructions-audit`.
+- **Appliquer des fixes sur CLAUDE.md > 200 lignes directement** : toujours déléguer au mode `claude-md`.
 - **Supprimer un MEMORY.md résiduel sans migrer son contenu** : la migration précède toujours la suppression.
 - **Réimplémenter le check de substrat** : déléguer à `lint_memory`, ne pas dupliquer.
-- **Lancer le lint sur le mauvais dossier** : vérifier que le dossier cible est bien un projet (créé via `/project-init`), pas un référentiel de skills ou un dossier quelconque.
+- **Lancer le lint sur le mauvais dossier** : vérifier que le dossier cible est bien un projet (créé via `/project init`), pas un référentiel de skills ou un dossier quelconque.
 - **Confirmer un apply global sans relire la liste** : si des écarts `critique` sont présents, les signaler explicitement avant de demander confirmation globale.

@@ -3,14 +3,14 @@ type: check
 layer: 2-company
 status: template
 last-refreshed: YYYY-MM-DD
-source: distilled from your Context/icp doc by the adapter skill. Re-run the adapter to refresh.
+source: to be filled in from your own context
 ---
 
 # Check: audience and channel
 
 > PLACEHOLDER FILE. Replace the bracketed values with your own ICP, then delete this note.
 
-Fires on external output. Is it aimed at someone we serve, and is it written for the channel it is going to. Also load the matching `references/contexts/` profile for the channel norms. Flag and suggest.
+Fires on external output. Is it aimed at someone we serve, and is it written for the channel it is going to. Also load the matching `references/text/contexts/` profile for the channel norms. Flag and suggest.
 
 ## Who we serve
 

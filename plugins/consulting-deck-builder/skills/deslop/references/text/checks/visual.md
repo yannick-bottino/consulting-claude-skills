@@ -3,7 +3,7 @@ type: check
 layer: 2-company
 status: template
 last-refreshed: YYYY-MM-DD
-source: distilled from your Context/brand doc (visual identity). Re-run the adapter to refresh.
+source: to be filled in from your own context
 ---
 
 # Check: visual

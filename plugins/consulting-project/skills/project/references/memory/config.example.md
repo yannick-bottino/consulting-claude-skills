@@ -1,8 +1,8 @@
 # Configuration de référence (instanciation du substrat de mémoire)
 
-> Tout le métier vit ici, jamais dans le `SKILL.md` ni dans `memory-structure.md`. Le skill `project-memory` reste générique ; cette config l'instancie pour une mission de conseil. Adapter les valeurs ci-dessous à votre organisation : le skill lit ce fichier directement.
+> Tout le métier vit ici, jamais dans le `SKILL.md` ni dans `memory-structure.md`. Le mode `memory` du skill `project` reste générique ; cette config l'instancie pour une mission de conseil. Adapter les valeurs ci-dessous à votre organisation : le skill lit ce fichier directement.
 >
-> Défaut fixe (ci-dessous). Le tailoring est proposé par `project-init` à partir du contexte de mission découvert à l'init. Sans ajustement, le défaut est conservé (cohérence inter-missions).
+> Défaut fixe (ci-dessous). Le tailoring est proposé par le mode `init` à partir du contexte de mission découvert à l'init. Sans ajustement, le défaut est conservé (cohérence inter-missions).
 
 ## Domaines de décision (Cold)
 
@@ -66,4 +66,4 @@ La purge n'est jamais destructrice sans agrégation : on condense d'abord les lo
 ## Racine physique
 
 - Le substrat se crée à la racine du dossier projet courant : `<racine projet>/_memory/`.
-- `<racine projet>` est le dossier de la mission (celui où `project-init` a déposé le `CLAUDE.md`).
+- `<racine projet>` est le dossier de la mission (celui où le mode `init` a déposé le `CLAUDE.md`).

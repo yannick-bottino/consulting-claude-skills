@@ -19,6 +19,8 @@ Every run renders in this exact shape. Do not deviate. The skill detects and sug
 | Source | The specific governing doc, not a generic tag (see mapping below). |
 | Suggestion | Generic, awareness-level advice for the judgment checks. For the mechanical checks, quote the exact offending span. `--` if green. |
 
+A check whose standard file is still a template (`status: template`) keeps its row, with Status "contrôle non configuré" and `--` in What's off and Suggestion.
+
 Nothing else. No header box, no "improved version," no "suggested changes" list, no apply prompt.
 
 ## Source column mapping
@@ -30,14 +32,14 @@ Name the real standard, not a generic label.
 | AI writing tells | Signs of AI writing (humanizer standard) |
 | AI writing tells (FR) | Marqueurs IA francophones |
 | Structural tells | Structural anti-patterns standard |
-| Factual accuracy | World-truth / fact-checker |
+| Factual accuracy | World-truth |
 | Consistency | Internal coherence |
 | Artifacts | Universal slop standard |
 | Readability | Universal readability standard |
-| Voice | `brand.md` / `voice.md` |
-| Company fit | `organization.md` / `strategy.md` / `icp.md` |
+| Voice | `checks/voice.md` |
+| Company fit | `checks/company-fit.md` |
 | Completeness | The ask |
-| Visual | `visual.md` (design system) |
+| Visual | `checks/visual.md` |
 
 ## Suggestion column: two tiers
 
@@ -58,12 +60,12 @@ No blockers. Voice is on and nothing's false about the company. The drift is str
 | AI writing tells | Good to go | Clean. No tells, no em dashes. | Signs of AI writing | -- |
 | AI writing tells (FR) | Might wanna fix | Two consulting jargon terms, one opener. | Marqueurs IA francophones | "Naviguer les defis" -> "gerer les defis". "Voici ce que nous proposons" -> cut, start with the proposal. |
 | Structural tells | Might wanna fix | One binary contrast, two formulaic bullets. | Structural anti-patterns standard | "Ce n'est pas un probleme de budget. C'est un probleme de priorites." -> state the priority issue directly. Bullets: remove bold labels. |
-| Factual accuracy | Good to go | All claims check out. | World-truth / fact-checker | -- |
+| Factual accuracy | Good to go | All claims check out. | World-truth | -- |
 | Consistency | Good to go | No contradictions. | Internal coherence | -- |
 | Artifacts | Good to go | Nothing stray. | Universal slop standard | -- |
 | Readability | Might wanna fix | One run-on sentence. | Universal readability standard | Split: "La transformation digitale necessite une refonte des processus operationnels qui s'appuie sur une gouvernance renouvelee et des indicateurs de performance adaptes aux nouveaux enjeux." |
-| Voice | Good to go | On register for consulting. | brand.md / voice.md | -- |
-| Company fit | Good to go | On-strategy, no retired offers. | organization.md / strategy.md / icp.md | -- |
+| Voice | Good to go | On register for consulting. | checks/voice.md | -- |
+| Company fit | Good to go | On-strategy, no retired offers. | checks/company-fit.md | -- |
 ```
 
 ## Mode fix output format (Step G)

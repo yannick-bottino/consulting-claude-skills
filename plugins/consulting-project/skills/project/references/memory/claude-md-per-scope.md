@@ -35,7 +35,7 @@
 
 - À l'ouverture de session, un `lint_memory quick` est bienvenu (auto-corrige la dérive d'index).
 - Aux jalons, un `operator_run` produit une synthèse de jalon (propositions, jamais d'action silencieuse).
-- Cadences détaillées : voir le skill `project-memory` (`references/operator-cadences.md`).
+- Cadences détaillées : voir le skill `project`, mode `memory` (`references/memory/operator-cadences.md`).
 
 ## Métadonnées
 
